@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Passport Size Photo Maker Online Free | Easy Tools Online</title>
+<meta name="description" content="Make passport size photos (35x45 mm) online for free. Crop, change background colour and download a single photo or a 4x6 print sheet. Photos stay on your device.">
+<style>
+body{font-family:system-ui,sans-serif;background:#f6f7fb;color:#1b1f2a;margin:0;padding:16px}
+a{color:#4f46e5}
+.box{max-width:520px;margin:20px auto;background:#fff;border:1px solid #e3e6ee;border-radius:14px;padding:18px;text-align:center}
+h1{font-size:1.4rem;margin:0 0 6px}
+.hint{color:#6b7280;margin:0 0 14px;font-size:.92rem}
+label{display:block;margin:12px 0 4px;color:#6b7280;font-size:.9rem;text-align:left}
+input[type=range],input[type=file]{width:100%}
+input[type=color]{width:60px;height:36px;border:0;padding:0;cursor:pointer}
+canvas{width:207px;max-width:100%;height:auto;border:1px solid #e3e6ee;border-radius:6px;margin-top:14px}
+.btn{background:#4f46e5;color:#fff;border:0;padding:12px 16px;border-radius:10px;font-size:1rem;cursor:pointer;margin:10px 4px 0}
+.btn.alt{background:#fff;color:#4f46e5;border:1px solid #4f46e5}
+.back{text-align:center}
+</style>
+</head>
+<body>
+<div class="box">
+<h1>Passport Size Photo</h1>
+<p class="hint">35 × 45 mm (300 DPI). Photo chunein, zoom aur position set karein. Photo aap ke device se bahar nahi jati.</p>
+<input type="file" id="f" accept="image/*">
+<label>Zoom</label>
+<input type="range" id="z" min="1" max="3" step="0.01" value="1">
+<label>Left / Right</label>
+<input type="range" id="x" min="-100" max="100" value="0">
+<label>Up / Down</label>
+<input type="range" id="y" min="-100" max="100" value="0">
+<label>Background colour</label>
+<div style="text-align:left"><input type="color" id="bg" value="#ffffff"></div>
+<canvas id="c" width="413" height="531" hidden></canvas><br>
+<button class="btn" id="d1" hidden>Download 1 photo</button>
+<button class="btn alt" id="d6" hidden>Download 4x6 sheet (6 photos)</button>
+</div>
+<p class="back"><a href="index.html">← Saare tools</a></p>
+<script>
+var img,name="passport";
+var $=function(i){return document.getElementById(i)};
+var c=$("c"),g=c.getContext("2d");
+function draw(){
+if(!img)return;
+var W=413,H=531;
+g.fillStyle=$("bg").value;g.fillRect(0,0,W,H);
+var z=+$("z").value,s=Math.max(W/img.width,H/img.height)*z,w=img.width*s,h=img.height*s;
+var ox=(W-w)/2+(+$("x").value)/100*(w-W)/2;
+var oy=(H-h)/2+(+$("y").value)/100*(h-H)/2;
+g.drawImage(img,ox,oy,w,h);
+c.hidden=false;$("d1").hidden=false;$("d6").hidden=false;
+}
+function save(canvas,file){
+canvas.toBlob(function(b){
+var u=URL.createObjectURL(b),a=document.createElement("a");
+a.href=u;a.download=file;
+document.body.appendChild(a);a.click();a.remove();
+},"image/jpeg",0.95);
+}
+$("f").onchange=function(e){
+var f=e.target.files[0];if(!f)return;
+name=f.name.replace(/\.[^.]+$/,"")+"-passport";
+var i=new Image();
+i.onload=function(){img=i;draw()};
+i.src=URL.createObjectURL(f);
+};
+["z","x","y","bg"].forEach(function(id){$(id).oninput=draw});
+$("d1").onclick=function(){save(c,name+".jpg")};
+$("d6").onclick=function(){
+var s=document.createElement("canvas");s.width=1200;s.height=1800;
+var x=s.getContext("2d");
+x.fillStyle="#fff";x.fillRect(0,0,1200,1800);
+for(var r=0;r<3;r++)for(var k=0;k<2;k++){
+x.drawImage(c,100+k*487,60+r*579,413,531);
+}
+save(s,name+"-4x6-sheet.jpg");
+};
+</script>
+</body>
+</html>
