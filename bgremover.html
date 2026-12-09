@@ -29,7 +29,7 @@ canvas{max-width:100%;height:auto;border:1px solid #e3e6ee;border-radius:8px;mar
 <body>
 <div class="box">
 <h1>Background Remover</h1>
-<p class="hint">Photo chunein, background hat jayega. Phir naya colour chunein. Photo ki HD quality wahi rehti hai aur photo aap ke device se bahar nahi jati.</p>
+<p class="hint">Photo chunein, background hat jayega. Phir naya colour chunein. Photo ka asli rang aur HD quality wahi rehti hai, aur photo aap ke device se bahar nahi jati.</p>
 <input type="file" id="f" accept="image/*">
 <div class="status" id="st"></div>
 <div id="tools" hidden>
@@ -46,7 +46,7 @@ canvas{max-width:100%;height:auto;border:1px solid #e3e6ee;border-radius:8px;mar
 </div>
 <label>Smart mode tolerance (zyada = zyada background hatega): <b id="tv">40</b></label>
 <input type="range" id="t" min="5" max="150" value="40">
-<div class="tip">Tip: background kam hata ho to tolerance barhayein. Chehra ya kapre katne lagein to kam karein. Photo ke background wale hisse par click karke bhi background ka rang chun sakte hain.</div>
+<div class="tip">Tip: Smart mode sirf photo ke kinaron se jura hua background hatata hai. Background kam hata ho to tolerance barhayein. Photo ke background par click karke bhi background ka rang chun sakte hain.</div>
 </div>
 <canvas id="c" hidden></canvas><br>
 <button class="btn" id="dlp" hidden>Download PNG</button>
@@ -96,6 +96,29 @@ var k=document.createElement("canvas");k.width=w;k.height=h;
 k.getContext("2d").putImageData(new ImageData(o,w,h),0,0);
 cut=k;render();
 }
+function fromAI(aiImg){
+var w=src.width,h=src.height;
+var tc=document.createElement("canvas");tc.width=w;tc.height=h;
+var tg=tc.getContext("2d",{willReadFrequently:true});
+tg.drawImage(aiImg,0,0,w,h);
+var m=tg.getImageData(0,0,w,h).data;
+var o=sg.getImageData(0,0,w,h),d=o.data;
+var isbg=new Uint8Array(w*h),st=new Int32Array(w*h),sp=0,x,y;
+function seed(p){if(!isbg[p]&&m[p*4+3]<128){isbg[p]=1;st[sp++]=p}}
+for(x=0;x<w;x++){seed(x);seed((h-1)*w+x)}
+for(y=0;y<h;y++){seed(y*w);seed(y*w+w-1)}
+while(sp){
+var p=st[--sp];x=p%w;y=(p-x)/w;
+if(x>0)seed(p-1);
+if(x<w-1)seed(p+1);
+if(y>0)seed(p-w);
+if(y<h-1)seed(p+w);
+}
+for(var p2=0;p2<w*h;p2++){d[p2*4+3]=isbg[p2]?0:255}
+var k=document.createElement("canvas");k.width=w;k.height=h;
+k.getContext("2d").putImageData(o,0,0);
+return k;
+}
 $("f").onchange=async function(e){
 var f=e.target.files[0];if(!f)return;
 var my=++job;
@@ -116,10 +139,8 @@ progress:function(k,cur,tot){if(my===job&&tot)status("AI model: "+Math.round(cur
 });
 if(my!==job)return;
 var ai=await loadImg(out);
-var t=document.createElement("canvas");t.width=src.width;t.height=src.height;
-t.getContext("2d").drawImage(ai,0,0,t.width,t.height);
-cut=t;render();
-status("AI se ho gaya! Ab colour chunein aur download karein. (Agar kinare theek na lagein to tolerance slider hilayein, wo Smart mode lagayega.)");
+cut=fromAI(ai);render();
+status("AI se ho gaya! Photo ka asli rang wahi hai, sirf background badla hai. Ab colour chunein aur download karein.");
 }catch(err){
 console.error(err);
 if(my===job)status("AI is network par load nahi hua, is liye Smart mode ka result dikh raha hai. Tolerance slider hila kar ya background par click karke behtar karein.");
