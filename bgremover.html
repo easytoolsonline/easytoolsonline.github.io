@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AI Background Remover and Changer Online Free | Easy Tools Online</title>
-<meta name="description" content="Remove image background with AI for free and replace it with any colour or keep it transparent. Keeps full HD quality. Photos stay on your device.">
+<title>Background Remover and Changer Online Free | Easy Tools Online</title>
+<meta name="description" content="Remove image background online for free and replace it with any colour or keep it transparent. Keeps HD quality. Photos stay on your device.">
 <style>
 body{font-family:system-ui,sans-serif;background:#f6f7fb;color:#1b1f2a;margin:0;padding:16px}
 a{color:#4f46e5}
@@ -12,12 +12,12 @@ a{color:#4f46e5}
 h1{font-size:1.4rem;margin:0 0 6px}
 .hint{color:#6b7280;margin:0 0 14px;font-size:.92rem}
 label{display:block;margin:14px 0 6px;color:#6b7280;font-size:.9rem;text-align:left}
-input[type=file]{width:100%}
-canvas{max-width:100%;height:auto;border:1px solid #e3e6ee;border-radius:8px;margin-top:12px;background-color:#fff;background-image:linear-gradient(45deg,#ccc 25%,transparent 25%,transparent 75%,#ccc 75%),linear-gradient(45deg,#ccc 25%,transparent 25%,transparent 75%,#ccc 75%);background-size:16px 16px;background-position:0 0,8px 8px}
+input[type=file],input[type=range]{width:100%}
+canvas{max-width:100%;height:auto;border:1px solid #e3e6ee;border-radius:8px;margin-top:12px;cursor:crosshair;background-color:#fff;background-image:linear-gradient(45deg,#ccc 25%,transparent 25%,transparent 75%,#ccc 75%),linear-gradient(45deg,#ccc 25%,transparent 25%,transparent 75%,#ccc 75%);background-size:16px 16px;background-position:0 0,8px 8px}
 .btn{background:#4f46e5;color:#fff;border:0;padding:12px 18px;border-radius:10px;font-size:1rem;cursor:pointer;margin:12px 4px 0}
 .btn.alt{background:#fff;color:#4f46e5;border:1px solid #4f46e5}
 .status{margin-top:12px;font-weight:600;color:#4f46e5;min-height:1.4em}
-.err{color:#d62828}
+.tip{color:#6b7280;font-size:.88rem;margin-top:6px;text-align:left}
 .sw{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .sw button{width:38px;height:38px;border-radius:50%;border:2px solid #cbd0dc;cursor:pointer;padding:0}
 .sw button.on{border-color:#4f46e5;box-shadow:0 0 0 2px #4f46e5}
@@ -28,21 +28,5 @@ canvas{max-width:100%;height:auto;border:1px solid #e3e6ee;border-radius:8px;mar
 </head>
 <body>
 <div class="box">
-<h1>AI Background Remover</h1>
-<p class="hint">Photo chunein, background khud hat jayega. Phir naya colour chunein. Photo ki HD quality wahi rehti hai aur photo aap ke device se bahar nahi jati.</p>
-<input type="file" id="f" accept="image/*">
-<div class="status" id="st"></div>
-<div id="tools" hidden>
-<label>Naya background colour:</label>
-<div class="sw" id="sw">
-<button class="tr on" data-c="">Transparent</button>
-<button data-c="#ffffff" style="background:#ffffff"></button>
-<button data-c="#2f6fed" style="background:#2f6fed"></button>
-<button data-c="#d62828" style="background:#d62828"></button>
-<button data-c="#2a9d4a" style="background:#2a9d4a"></button>
-<button data-c="#f4c430" style="background:#f4c430"></button>
-<button data-c="#111111" style="background:#111111"></button>
-<input type="color" id="pick" value="#ff8800" title="Apna colour chunein">
-</div>
-</div>
-<canvas id="c" hidden></canvas><br>
+<h1>Background Remover</h1>
+<p class="hint">Photo chunein, background hat jayega. Phir naya colour chunein. Photo ki HD
