@@ -16,7 +16,7 @@ input[type=file],input[type=range]{width:100%}
 canvas{max-width:100%;height:auto;border:1px solid #e3e6ee;border-radius:8px;margin-top:12px;cursor:crosshair;background-color:#fff;background-image:linear-gradient(45deg,#ccc 25%,transparent 25%,transparent 75%,#ccc 75%),linear-gradient(45deg,#ccc 25%,transparent 25%,transparent 75%,#ccc 75%);background-size:16px 16px;background-position:0 0,8px 8px}
 .btn{background:#4f46e5;color:#fff;border:0;padding:12px 18px;border-radius:10px;font-size:1rem;cursor:pointer;margin:12px 4px 0}
 .btn.alt{background:#fff;color:#4f46e5;border:1px solid #4f46e5}
-.status{margin-top:12px;font-weight:600;color:#4f46e5;min-height:1.4em}
+.status{margin-top:12px;font-weight:600;color:#4f46e5;min-height:1.4em;word-break:break-word}
 .tip{color:#6b7280;font-size:.88rem;margin-top:6px;text-align:left}
 .sw{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .sw button{width:38px;height:38px;border-radius:50%;border:2px solid #cbd0dc;cursor:pointer;padding:0}
@@ -44,9 +44,9 @@ canvas{max-width:100%;height:auto;border:1px solid #e3e6ee;border-radius:8px;mar
 <button data-c="#111111" style="background:#111111"></button>
 <input type="color" id="pick" value="#ff8800" title="Apna colour chunein">
 </div>
-<label>Smart mode tolerance (zyada = zyada background hatega): <b id="tv">40</b></label>
-<input type="range" id="t" min="5" max="150" value="40">
-<div class="tip">Tip: Smart mode sirf photo ke kinaron se jura hua background hatata hai. Background kam hata ho to tolerance barhayein. Photo ke background par click karke bhi background ka rang chun sakte hain.</div>
+<label>Smart mode tolerance (zyada = zyada background hatega): <b id="tv">30</b></label>
+<input type="range" id="t" min="5" max="150" value="30">
+<div class="tip">Tip: Smart mode sirf photo ke kinaron se jura hua background hatata hai. Background kam hata ho to tolerance thora barhayein. Chehra ya kapre katne lagein to kam karein. Photo ke background par click karke bhi background ka rang chun sakte hain.</div>
 </div>
 <canvas id="c" hidden></canvas><br>
 <button class="btn" id="dlp" hidden>Download PNG</button>
@@ -58,7 +58,10 @@ var $=function(i){return document.getElementById(i)};
 var c=$("c"),g=c.getContext("2d");
 var src=document.createElement("canvas"),sg=src.getContext("2d",{willReadFrequently:true});
 var cut=null,key=null,bg="",name="image",job=0;
-var AI_URL="https://cdn.jsdelivr.net/npm/@imgly/background-removal@1.5.5/+esm";
+var AI_URLS=[
+"https://cdn.jsdelivr.net/npm/@imgly/background-removal@1.5.5/+esm",
+"https://esm.sh/@imgly/background-removal@1.5.5"
+];
 function status(t){$("st").textContent=t}
 function render(){
 if(!cut)return;
@@ -69,6 +72,14 @@ g.drawImage(cut,0,0);
 c.hidden=false;$("tools").hidden=false;$("dlp").hidden=false;$("dlj").hidden=false;
 }
 function loadImg(b){return new Promise(function(ok,no){var i=new Image();i.onload=function(){ok(i)};i.onerror=no;i.src=URL.createObjectURL(b)})}
+async function loadAI(){
+var errs=[];
+for(var i=0;i<AI_URLS.length;i++){
+try{return await import(AI_URLS[i])}
+catch(e){errs.push((e&&e.message)?e.message:String(e))}
+}
+throw new Error(errs.join(" | "));
+}
 function smart(){
 var w=src.width,h=src.height;
 var a=sg.getImageData(0,0,w,h).data;
@@ -132,8 +143,10 @@ key=null;
 smart();
 status("Smart mode ka result tayyar hai. AI se behtar karne ki koshish ho rahi hai (pehli baar 1-2 minute lag sakte hain)...");
 try{
-var m=await import(AI_URL);
+var m=await loadAI();
+status("AI library load ho gayi. Model download ho raha hai...");
 var out=await m.removeBackground(f,{
+model:"isnet_quint8",
 output:{format:"image/png"},
 progress:function(k,cur,tot){if(my===job&&tot)status("AI model: "+Math.round(cur/tot*100)+"%")}
 });
@@ -143,7 +156,7 @@ cut=fromAI(ai);render();
 status("AI se ho gaya! Photo ka asli rang wahi hai, sirf background badla hai. Ab colour chunein aur download karein.");
 }catch(err){
 console.error(err);
-if(my===job)status("AI is network par load nahi hua, is liye Smart mode ka result dikh raha hai. Tolerance slider hila kar ya background par click karke behtar karein.");
+if(my===job)status("AI load nahi hua. Wajah: "+((err&&err.message)?err.message:err)+" — Abhi Smart mode ka result dikh raha hai.");
 }
 };
 $("t").oninput=function(){$("tv").textContent=$("t").value;if(src.width){job++;smart()}};
