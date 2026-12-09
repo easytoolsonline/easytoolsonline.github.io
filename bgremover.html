@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -29,4 +29,131 @@ canvas{max-width:100%;height:auto;border:1px solid #e3e6ee;border-radius:8px;mar
 <body>
 <div class="box">
 <h1>Background Remover</h1>
-<p class="hint">Photo chunein, background hat jayega. Phir naya colour chunein. Photo ki HD
+<p class="hint">Photo chunein, background hat jayega. Phir naya colour chunein. Photo ki HD quality wahi rehti hai aur photo aap ke device se bahar nahi jati.</p>
+<input type="file" id="f" accept="image/*">
+<div class="status" id="st"></div>
+<div id="tools" hidden>
+<label>Naya background colour:</label>
+<div class="sw" id="sw">
+<button class="tr on" data-c="">Transparent</button>
+<button data-c="#ffffff" style="background:#ffffff"></button>
+<button data-c="#2f6fed" style="background:#2f6fed"></button>
+<button data-c="#d62828" style="background:#d62828"></button>
+<button data-c="#2a9d4a" style="background:#2a9d4a"></button>
+<button data-c="#f4c430" style="background:#f4c430"></button>
+<button data-c="#111111" style="background:#111111"></button>
+<input type="color" id="pick" value="#ff8800" title="Apna colour chunein">
+</div>
+<label>Smart mode tolerance (zyada = zyada background hatega): <b id="tv">40</b></label>
+<input type="range" id="t" min="5" max="150" value="40">
+<div class="tip">Tip: background kam hata ho to tolerance barhayein. Chehra ya kapre katne lagein to kam karein. Photo ke background wale hisse par click karke bhi background ka rang chun sakte hain.</div>
+</div>
+<canvas id="c" hidden></canvas><br>
+<button class="btn" id="dlp" hidden>Download PNG</button>
+<button class="btn alt" id="dlj" hidden>Download JPG (chhoti file)</button>
+</div>
+<p class="back"><a href="index.html">← Saare tools</a></p>
+<script>
+var $=function(i){return document.getElementById(i)};
+var c=$("c"),g=c.getContext("2d");
+var src=document.createElement("canvas"),sg=src.getContext("2d",{willReadFrequently:true});
+var cut=null,key=null,bg="",name="image",job=0;
+var AI_URL="https://cdn.jsdelivr.net/npm/@imgly/background-removal@1.5.5/+esm";
+function status(t){$("st").textContent=t}
+function render(){
+if(!cut)return;
+c.width=cut.width;c.height=cut.height;
+g.clearRect(0,0,c.width,c.height);
+if(bg){g.fillStyle=bg;g.fillRect(0,0,c.width,c.height)}
+g.drawImage(cut,0,0);
+c.hidden=false;$("tools").hidden=false;$("dlp").hidden=false;$("dlj").hidden=false;
+}
+function loadImg(b){return new Promise(function(ok,no){var i=new Image();i.onload=function(){ok(i)};i.onerror=no;i.src=URL.createObjectURL(b)})}
+function smart(){
+var w=src.width,h=src.height;
+var a=sg.getImageData(0,0,w,h).data;
+var o=new Uint8ClampedArray(a);
+if(!key)key=[a[0],a[1],a[2]];
+var t=+$("t").value,t2=t*t;
+var vis=new Uint8Array(w*h),st=new Int32Array(w*h),sp=0;
+function push(p){
+if(vis[p])return;
+var i=p*4,dr=a[i]-key[0],dg=a[i+1]-key[1],db=a[i+2]-key[2];
+if(dr*dr+dg*dg+db*db<=t2){vis[p]=1;st[sp++]=p}
+}
+var x,y;
+for(x=0;x<w;x++){push(x);push((h-1)*w+x)}
+for(y=0;y<h;y++){push(y*w);push(y*w+w-1)}
+while(sp){
+var p=st[--sp];x=p%w;y=(p-x)/w;
+o[p*4+3]=0;
+if(x>0)push(p-1);
+if(x<w-1)push(p+1);
+if(y>0)push(p-w);
+if(y<h-1)push(p+w);
+}
+var k=document.createElement("canvas");k.width=w;k.height=h;
+k.getContext("2d").putImageData(new ImageData(o,w,h),0,0);
+cut=k;render();
+}
+$("f").onchange=async function(e){
+var f=e.target.files[0];if(!f)return;
+var my=++job;
+name=f.name.replace(/\.[^.]+$/,"");
+var im=await loadImg(f);
+var s=Math.min(1,3000/Math.max(im.width,im.height));
+src.width=Math.round(im.width*s);src.height=Math.round(im.height*s);
+sg.clearRect(0,0,src.width,src.height);
+sg.drawImage(im,0,0,src.width,src.height);
+key=null;
+smart();
+status("Smart mode ka result tayyar hai. AI se behtar karne ki koshish ho rahi hai (pehli baar 1-2 minute lag sakte hain)...");
+try{
+var m=await import(AI_URL);
+var out=await m.removeBackground(f,{
+output:{format:"image/png"},
+progress:function(k,cur,tot){if(my===job&&tot)status("AI model: "+Math.round(cur/tot*100)+"%")}
+});
+if(my!==job)return;
+var ai=await loadImg(out);
+var t=document.createElement("canvas");t.width=src.width;t.height=src.height;
+t.getContext("2d").drawImage(ai,0,0,t.width,t.height);
+cut=t;render();
+status("AI se ho gaya! Ab colour chunein aur download karein. (Agar kinare theek na lagein to tolerance slider hilayein, wo Smart mode lagayega.)");
+}catch(err){
+console.error(err);
+if(my===job)status("AI is network par load nahi hua, is liye Smart mode ka result dikh raha hai. Tolerance slider hila kar ya background par click karke behtar karein.");
+}
+};
+$("t").oninput=function(){$("tv").textContent=$("t").value;if(src.width){job++;smart()}};
+c.onclick=function(e){
+if(!src.width)return;
+var r=c.getBoundingClientRect();
+var X=Math.floor((e.clientX-r.left)*src.width/r.width),Y=Math.floor((e.clientY-r.top)*src.height/r.height);
+var p=sg.getImageData(X,Y,1,1).data;
+key=[p[0],p[1],p[2]];job++;smart();
+status("Smart mode: aap ke chune hue rang ka background hata diya gaya.");
+};
+function setBg(col,btn){
+bg=col;
+var bs=$("sw").getElementsByTagName("button");
+for(var i=0;i<bs.length;i++)bs[i].className=bs[i].className.replace(" on","");
+if(btn)btn.className+=" on";
+render();
+}
+var sb=$("sw").getElementsByTagName("button");
+for(var i=0;i<sb.length;i++){sb[i].onclick=function(){setBg(this.getAttribute("data-c"),this)}}
+$("pick").oninput=function(){setBg(this.value,null)};
+function save(blob,file){
+var u=URL.createObjectURL(blob),a=document.createElement("a");
+a.href=u;a.download=file;document.body.appendChild(a);a.click();a.remove();
+}
+$("dlp").onclick=function(){c.toBlob(function(b){save(b,name+(bg?"-newbg":"-nobg")+".png")},"image/png")};
+$("dlj").onclick=function(){
+var t=document.createElement("canvas");t.width=c.width;t.height=c.height;
+var x=t.getContext("2d");x.fillStyle=bg||"#ffffff";x.fillRect(0,0,t.width,t.height);x.drawImage(cut,0,0);
+t.toBlob(function(b){save(b,name+"-newbg.jpg")},"image/jpeg",0.95);
+};
+</script>
+</body>
+</html>
