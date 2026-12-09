@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Image to PDF Converter Online Free | Easy Tools Online</title>
+<meta name="description" content="Convert JPG and PNG images to PDF online for free. Combine many photos into one A4 PDF. No signup, photos stay on your device.">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<style>
+body{font-family:system-ui,sans-serif;background:#f6f7fb;color:#1b1f2a;margin:0;padding:16px}
+a{color:#4f46e5}
+.box{max-width:520px;margin:20px auto;background:#fff;border:1px solid #e3e6ee;border-radius:14px;padding:18px}
+h1{font-size:1.4rem;text-align:center;margin:0 0 6px}
+.hint{color:#6b7280;text-align:center;margin:0 0 14px;font-size:.92rem}
+input[type=file]{width:100%}
+.info{margin-top:10px;font-weight:600}
+.btn{background:#4f46e5;color:#fff;border:0;padding:12px 18px;border-radius:10px;font-size:1rem;cursor:pointer;margin-top:12px}
+.back{text-align:center}
+</style>
+</head>
+<body>
+<div class="box">
+<h1>Image to PDF</h1>
+<p class="hint">Ek ya zyada photos chunein, sab ek A4 PDF mein ban jayengi. Photos aap ke device se bahar nahi jati.</p>
+<input type="file" id="f" accept="image/*" multiple>
+<div class="info" id="info"></div>
+<button class="btn" id="go" hidden>PDF banayein aur download karein</button>
+</div>
+<p class="back"><a href="index.html">← Saare tools</a></p>
+<script>
+var files=[];
+var $=function(i){return document.getElementById(i)};
+function load(f){return new Promise(function(ok,no){var i=new Image();i.onload=function(){ok(i)};i.onerror=no;i.src=URL.createObjectURL(f)})}
+$("f").onchange=function(e){
+files=Array.prototype.slice.call(e.target.files);
+$("info").textContent=files.length+" photo(s) chuni gayi";
+$("go").hidden=!files.length;
+};
+$("go").onclick=async function(){
+var J=window.jspdf&&window.jspdf.jsPDF;
+if(!J){alert("PDF library load nahi hui. Page refresh karein.");return}
+var doc=new J({unit:"mm",format:"a4"}),PW=210,PH=297,M=10;
+for(var n=0;n<files.length;n++){
+var im=await load(files[n]),c=document.createElement("canvas");
+c.width=im.width;c.height=im.height;
+var x=c.getContext("2d");
+x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0);
+var r=Math.min((PW-2*M)/im.width,(PH-2*M)/im.height),w=im.width*r,h=im.height*r;
+if(n)doc.addPage();
+doc.addImage(c.toDataURL("image/jpeg",0.9),"JPEG",(PW-w)/2,(PH-h)/2,w,h);
+}
+var u=URL.createObjectURL(doc.output("blob")),a=document.createElement("a");
+a.href=u;a.download="images.pdf";
+document.body.appendChild(a);a.click();a.remove();
+};
+</script>
+</body>
+</html>
