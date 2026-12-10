@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free QR Code Generator Online | Easy Tools Online</title>
+<meta name="description" content="Create a QR code for any link or text for free and download it as a PNG image. No signup needed.">
+<link rel="canonical" href="https://easytoolsonline.github.io/qr.html">
+<link rel="stylesheet" href="style.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+</head>
+<body>
+<header class="site"><div class="wrap bar"><a class="logo" href="index.html">🛠️ Easy Tools Online</a><nav><a href="index.html">Home</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav></div></header>
+<main class="wrap">
+<div class="tool" style="text-align:center">
+<h1>QR Code Generator</h1>
+<p class="hint">Koi bhi link, WhatsApp number ya text likhein, aur QR code download karein.</p>
+<textarea id="txt" rows="3" placeholder="https://example.com"></textarea>
+<label style="text-align:left">Size</label>
+<select id="sz"><option value="256">Chhota (256 px)</option><option value="384" selected>Medium (384 px)</option><option value="512">Bara (512 px)</option></select>
+<button class="btn" id="go">QR Code banayein</button>
+<div id="qr" style="margin:16px auto 0;display:inline-block;padding:12px;background:#fff"></div><br>
+<button class="btn alt" id="dl" hidden>Download PNG</button>
+<div class="info" id="msg"></div>
+</div>
+<section class="text">
+<h2>QR code kya hota hai?</h2>
+<p>QR code ek chhota sa square nishan hai jise phone ka camera scan karke link kholta ya text parhta hai. Aap isay visiting card, menu, poster ya WhatsApp link ke liye use kar sakte hain. Yeh tool aap ke browser mein hi QR banata hai.</p>
+</section>
+<p class="back"><a href="index.html">← Saare tools</a></p>
+</main>
+<footer class="site">
+<p><a href="about.html">About</a> · <a href="privacy.html">Privacy Policy</a> · <a href="terms.html">Terms</a> · <a href="contact.html">Contact</a></p>
+<p>© 2026 Easy Tools Online. Sab tools free hain.</p>
+</footer>
+<script>
+var $=function(i){return document.getElementById(i)};
+$("go").onclick=function(){
+var v=$("txt").value.trim(),m=$("msg");
+if(!v){m.textContent="Pehle link ya text likhein.";return}
+if(typeof QRCode==="undefined"){m.textContent="QR library load nahi hui. Page refresh karein.";return}
+var q=$("qr");q.innerHTML="";m.textContent="";
+var s=+$("sz").value;
+new QRCode(q,{text:v,width:s,height:s,correctLevel:QRCode.CorrectLevel.M});
+$("dl").hidden=false;
+};
+$("dl").onclick=function(){
+var cv=document.querySelector("#qr canvas");
+if(!cv)return;
+var a=document.createElement("a");
+a.href=cv.toDataURL("image/png");a.download="qrcode.png";
+document.body.appendChild(a);a.click();a.remove();
+};
+</script>
+</body>
+</html>
