@@ -3,36 +3,36 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Free Image Compressor Online | Easy Tools Online</title>
+<title>Free Image Compressor Online – Reduce Photo Size in KB | Easy Tools Online</title>
 <meta name="description" content="Compress JPG and PNG photos online for free. Reduce image size in KB without signup. Your photo never leaves your device.">
-<style>
-body{font-family:system-ui,sans-serif;background:#f6f7fb;color:#1b1f2a;margin:0;padding:16px}
-a{color:#4f46e5}
-.box{max-width:520px;margin:20px auto;background:#fff;border:1px solid #e3e6ee;border-radius:14px;padding:18px}
-h1{font-size:1.4rem;text-align:center;margin:0 0 6px}
-.hint{color:#6b7280;text-align:center;margin:0 0 14px;font-size:.92rem}
-label{display:block;margin:12px 0 4px;color:#6b7280;font-size:.9rem}
-input[type=range],input[type=file]{width:100%}
-canvas{max-width:100%;height:auto;border:1px solid #e3e6ee;border-radius:8px;margin-top:12px}
-.info{margin-top:10px;font-weight:600}
-.btn{background:#4f46e5;color:#fff;border:0;padding:12px 18px;border-radius:10px;font-size:1rem;cursor:pointer;margin-top:12px}
-.back{text-align:center}
-</style>
+<link rel="canonical" href="https://easytoolsonline.github.io/compressor.html">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div class="box">
+<header class="site"><div class="wrap bar"><a class="logo" href="index.html">🛠️ Easy Tools Online</a><nav><a href="index.html">Home</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav></div></header>
+<main class="wrap">
+<div class="tool">
 <h1>Image Compressor</h1>
-<p class="hint">Photo ka size KB mein kam karein. Photo aap ke phone/computer se bahar nahi jati.</p>
+<p class="hint">Reduce the size of your photo in KB. Your photo stays on your phone or computer and is never uploaded.</p>
 <input type="file" id="f" accept="image/*">
 <label>Quality: <b id="qv">70</b>%</label>
 <input type="range" id="q" min="10" max="95" value="70">
-<label>Max width (px): <b id="wv">1600</b></label>
+<label>Maximum width (px): <b id="wv">1600</b></label>
 <input type="range" id="w" min="300" max="4000" step="100" value="1600">
 <div class="info" id="info"></div>
 <canvas id="c" hidden></canvas><br>
 <button class="btn" id="dl" hidden>Download compressed photo</button>
 </div>
-<p class="back"><a href="index.html">← Saare tools</a></p>
+<section class="text">
+<h2>How to compress an image</h2>
+<p>Choose a photo, then lower the quality or the maximum width until the file size is what you need. The result is saved as a JPG. Many online forms ask for photos under 100 KB or 200 KB, and this tool helps you reach those limits. You can also make a <a href="passport.html">passport size photo</a> or turn images into a <a href="pdf.html">PDF</a>.</p>
+</section>
+<p class="back"><a href="index.html">← All tools</a></p>
+</main>
+<footer class="site">
+<p><a href="about.html">About</a> · <a href="privacy.html">Privacy Policy</a> · <a href="terms.html">Terms</a> · <a href="contact.html">Contact</a></p>
+<p>© 2026 Easy Tools Online. All tools are free.</p>
+</footer>
 <script>
 var img,blob,name="image",origSize=0;
 var $=function(i){return document.getElementById(i)};
@@ -46,7 +46,7 @@ x.fillStyle="#fff";x.fillRect(0,0,w,h);x.drawImage(img,0,0,w,h);
 c.toBlob(function(b){
 blob=b;c.hidden=false;$("dl").hidden=false;
 var p=Math.max(0,Math.round(100-b.size/origSize*100));
-$("info").textContent="Pehle: "+kb(origSize)+"  →  Ab: "+kb(b.size)+" ("+p+"% kam)";
+$("info").textContent="Before: "+kb(origSize)+"  →  After: "+kb(b.size)+" ("+p+"% smaller)";
 },"image/jpeg",+$("q").value/100);
 }
 $("f").onchange=function(e){
