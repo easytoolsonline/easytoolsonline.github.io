@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Percentage Calculator Online | Easy Tools Online</title>
+<meta name="description" content="Free percentage calculator. Find X percent of a number, what percent one number is of another, and percentage increase or decrease.">
+<link rel="canonical" href="https://easytoolsonline.github.io/percentage.html">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site"><div class="wrap bar"><a class="logo" href="index.html">🛠️ Easy Tools Online</a><nav><a href="index.html">Home</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav></div></header>
+<main class="wrap">
+<div class="tool">
+<h1>Percentage Calculator</h1>
+<p class="hint">Teen aam hisaab: percent nikalna, percentage maloom karna, aur izafa ya kami.</p>
+<h2 style="font-size:1.05rem">1) Kisi number ka X% kitna hai?</h2>
+<input type="number" id="a1" placeholder="X (percent)"><br><br>
+<input type="number" id="b1" placeholder="Number">
+<div class="info" id="r1"></div>
+<h2 style="font-size:1.05rem;margin-top:22px">2) Pehla number dusre ka kitna percent hai?</h2>
+<input type="number" id="a2" placeholder="Pehla number"><br><br>
+<input type="number" id="b2" placeholder="Dusra number">
+<div class="info" id="r2"></div>
+<h2 style="font-size:1.05rem;margin-top:22px">3) Percentage izafa ya kami</h2>
+<input type="number" id="a3" placeholder="Purani value"><br><br>
+<input type="number" id="b3" placeholder="Nayi value">
+<div class="info" id="r3"></div>
+</div>
+<section class="text">
+<h2>Percentage ka formula</h2>
+<p>X% of Y nikalne ke liye X ko 100 se taqseem karke Y se zarb dein. Percent maloom karne ke liye (pehla number ÷ dusra number) × 100 karein. Izafa ya kami ke liye (nayi value − purani value) ÷ purani value × 100 istemal hota hai. Discount, marks aur munafa nikalne mein yeh kaam aata hai.</p>
+</section>
+<p class="back"><a href="index.html">← Saare tools</a></p>
+</main>
+<footer class="site">
+<p><a href="about.html">About</a> · <a href="privacy.html">Privacy Policy</a> · <a href="terms.html">Terms</a> · <a href="contact.html">Contact</a></p>
+<p>© 2026 Easy Tools Online. Sab tools free hain.</p>
+</footer>
+<script>
+var $=function(i){return document.getElementById(i)};
+function fmt(n){return +n.toFixed(4)}
+function calc(){
+var a=parseFloat($("a1").value),b=parseFloat($("b1").value);
+$("r1").textContent=(isNaN(a)||isNaN(b))?"":a+"% of "+b+" = "+fmt(a/100*b);
+a=parseFloat($("a2").value);b=parseFloat($("b2").value);
+$("r2").textContent=(isNaN(a)||isNaN(b)||b===0)?"":a+" is "+fmt(a/b*100)+"% of "+b;
+a=parseFloat($("a3").value);b=parseFloat($("b3").value);
+if(isNaN(a)||isNaN(b)||a===0)$("r3").textContent="";
+else{var p=(b-a)/a*100;$("r3").textContent=(p>=0?"Izafa: ":"Kami: ")+fmt(Math.abs(p))+"%"}
+}
+["a1","b1","a2","b2","a3","b3"].forEach(function(i){$(i).oninput=calc});
+</script>
+</body>
+</html>
