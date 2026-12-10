@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Age Calculator Online – Calculate Exact Age | Easy Tools Online</title>
+<meta name="description" content="Free age calculator. Enter your date of birth and see your exact age in years, months and days, plus days left until your next birthday.">
+<link rel="canonical" href="https://easytoolsonline.github.io/age.html">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site"><div class="wrap bar"><a class="logo" href="index.html">🛠️ Easy Tools Online</a><nav><a href="index.html">Home</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav></div></header>
+<main class="wrap">
+<div class="tool">
+<h1>Age Calculator</h1>
+<p class="hint">Apni date of birth chunein aur apni sahi umar saal, mahine aur din mein dekhein.</p>
+<label>Date of birth</label>
+<input type="date" id="dob" style="width:100%;padding:10px;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--tx);font:inherit">
+<button class="btn" id="go">Age calculate karein</button>
+<div class="info" id="out"></div>
+</div>
+<section class="text">
+<h2>Age calculator kaise kaam karta hai?</h2>
+<p>Yeh tool aap ki date of birth ko aaj ki date se compare karke batata hai ke aap ki umar kitne saal, mahine aur din hai. Sath hi yeh bhi batata hai ke aap ki agli salgirah mein kitne din baqi hain. Form, job aur school admission ke liye umar nikalne mein yeh kaam aata hai.</p>
+</section>
+<p class="back"><a href="index.html">← Saare tools</a></p>
+</main>
+<footer class="site">
+<p><a href="about.html">About</a> · <a href="privacy.html">Privacy Policy</a> · <a href="terms.html">Terms</a> · <a href="contact.html">Contact</a></p>
+<p>© 2026 Easy Tools Online. Sab tools free hain.</p>
+</footer>
+<script>
+document.getElementById("go").onclick=function(){
+var v=document.getElementById("dob").value,o=document.getElementById("out");
+if(!v){o.textContent="Pehle date of birth chunein.";return}
+var p=v.split("-"),b=new Date(+p[0],+p[1]-1,+p[2]),n=new Date(),t=new Date(n.getFullYear(),n.getMonth(),n.getDate());
+if(b>t){o.textContent="Date of birth aaj se pehle ki honi chahiye.";return}
+var y=t.getFullYear()-b.getFullYear(),m=t.getMonth()-b.getMonth(),d=t.getDate()-b.getDate();
+if(d<0){m--;d+=new Date(t.getFullYear(),t.getMonth(),0).getDate()}
+if(m<0){y--;m+=12}
+var days=Math.round((t-b)/86400000);
+var nb=new Date(t.getFullYear(),b.getMonth(),b.getDate());
+if(nb<t)nb.setFullYear(t.getFullYear()+1);
+var left=Math.round((nb-t)/86400000);
+o.innerHTML="Aap ki umar: "+y+" saal, "+m+" mahine, "+d+" din<br>Kul din: "+days.toLocaleString()+"<br>Agli salgirah mein: "+left+" din";
+};
+</script>
+</body>
+</html>
