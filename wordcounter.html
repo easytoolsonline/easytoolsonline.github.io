@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Word Counter and Character Counter Online | Easy Tools Online</title>
+<meta name="description" content="Free word counter. Count words, characters, sentences and paragraphs and see reading time. Works with English and Urdu text.">
+<link rel="canonical" href="https://easytoolsonline.github.io/wordcounter.html">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site"><div class="wrap bar"><a class="logo" href="index.html">🛠️ Easy Tools Online</a><nav><a href="index.html">Home</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav></div></header>
+<main class="wrap">
+<div class="tool">
+<h1>Word Counter</h1>
+<p class="hint">Apna text neeche paste ya type karein, ginti foran dikhegi. English aur Urdu dono chalte hain.</p>
+<textarea id="t" rows="9" placeholder="Yahan text likhein..."></textarea>
+<div class="info" id="out"></div>
+<button class="btn alt" id="clr">Saaf karein</button>
+</div>
+<section class="text">
+<h2>Word counter kis kaam aata hai?</h2>
+<p>Essay, assignment, article, social media post ya SEO content likhte waqt aksar words aur characters ki hadd hoti hai. Yeh tool words, characters, sentences aur paragraphs gin deta hai aur parhne ka andaza waqt bhi batata hai.</p>
+</section>
+<p class="back"><a href="index.html">← Saare tools</a></p>
+</main>
+<footer class="site">
+<p><a href="about.html">About</a> · <a href="privacy.html">Privacy Policy</a> · <a href="terms.html">Terms</a> · <a href="contact.html">Contact</a></p>
+<p>© 2026 Easy Tools Online. Sab tools free hain.</p>
+</footer>
+<script>
+var t=document.getElementById("t"),o=document.getElementById("out");
+function run(){
+var s=t.value,w=s.trim()?s.trim().split(/\s+/).length:0;
+var sn=s.trim()?(s.match(/[^.!?۔؟]+[.!?۔؟]*/g)||[]).filter(function(x){return x.trim()}).length:0;
+var pg=s.trim()?s.split(/\n\s*\n/).filter(function(x){return x.trim()}).length:0;
+var mins=Math.max(w?1:0,Math.round(w/200));
+o.innerHTML="Words: "+w+"<br>Characters: "+s.length+"<br>Characters (bina space): "+s.replace(/\s/g,"").length+"<br>Sentences: "+sn+"<br>Paragraphs: "+pg+"<br>Parhne ka waqt: lagbhag "+mins+" minute";
+}
+t.oninput=run;
+document.getElementById("clr").onclick=function(){t.value="";run()};
+run();
+</script>
+</body>
+</html>
