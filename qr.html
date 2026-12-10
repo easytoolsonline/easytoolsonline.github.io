@@ -14,31 +14,31 @@
 <main class="wrap">
 <div class="tool" style="text-align:center">
 <h1>QR Code Generator</h1>
-<p class="hint">Koi bhi link, WhatsApp number ya text likhein, aur QR code download karein.</p>
+<p class="hint">Enter any link, phone number or text, then download your QR code.</p>
 <textarea id="txt" rows="3" placeholder="https://example.com"></textarea>
 <label style="text-align:left">Size</label>
-<select id="sz"><option value="256">Chhota (256 px)</option><option value="384" selected>Medium (384 px)</option><option value="512">Bara (512 px)</option></select>
-<button class="btn" id="go">QR Code banayein</button>
+<select id="sz"><option value="256">Small (256 px)</option><option value="384" selected>Medium (384 px)</option><option value="512">Large (512 px)</option></select>
+<button class="btn" id="go">Generate QR code</button>
 <div id="qr" style="margin:16px auto 0;display:inline-block;padding:12px;background:#fff"></div><br>
 <button class="btn alt" id="dl" hidden>Download PNG</button>
 <div class="info" id="msg"></div>
 </div>
 <section class="text">
-<h2>QR code kya hota hai?</h2>
-<p>QR code ek chhota sa square nishan hai jise phone ka camera scan karke link kholta ya text parhta hai. Aap isay visiting card, menu, poster ya WhatsApp link ke liye use kar sakte hain. Yeh tool aap ke browser mein hi QR banata hai.</p>
+<h2>What is a QR code?</h2>
+<p>A QR code is a small square pattern that a phone camera can scan to open a link or read text. You can use it on business cards, menus, posters or to share a WhatsApp link. This tool creates the QR code right in your browser.</p>
 </section>
-<p class="back"><a href="index.html">← Saare tools</a></p>
+<p class="back"><a href="index.html">← All tools</a></p>
 </main>
 <footer class="site">
 <p><a href="about.html">About</a> · <a href="privacy.html">Privacy Policy</a> · <a href="terms.html">Terms</a> · <a href="contact.html">Contact</a></p>
-<p>© 2026 Easy Tools Online. Sab tools free hain.</p>
+<p>© 2026 Easy Tools Online. All tools are free.</p>
 </footer>
 <script>
 var $=function(i){return document.getElementById(i)};
 $("go").onclick=function(){
 var v=$("txt").value.trim(),m=$("msg");
-if(!v){m.textContent="Pehle link ya text likhein.";return}
-if(typeof QRCode==="undefined"){m.textContent="QR library load nahi hui. Page refresh karein.";return}
+if(!v){m.textContent="Please enter a link or text first.";return}
+if(typeof QRCode==="undefined"){m.textContent="The QR library did not load. Please refresh the page.";return}
 var q=$("qr");q.innerHTML="";m.textContent="";
 var s=+$("sz").value;
 new QRCode(q,{text:v,width:s,height:s,correctLevel:QRCode.CorrectLevel.M});
