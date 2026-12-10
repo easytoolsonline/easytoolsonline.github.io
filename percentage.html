@@ -13,29 +13,29 @@
 <main class="wrap">
 <div class="tool">
 <h1>Percentage Calculator</h1>
-<p class="hint">Teen aam hisaab: percent nikalna, percentage maloom karna, aur izafa ya kami.</p>
-<h2 style="font-size:1.05rem">1) Kisi number ka X% kitna hai?</h2>
+<p class="hint">Three common calculations: find a percent of a number, find what percent one number is of another, and find a percentage increase or decrease.</p>
+<h2 style="font-size:1.05rem">1) What is X% of a number?</h2>
 <input type="number" id="a1" placeholder="X (percent)"><br><br>
 <input type="number" id="b1" placeholder="Number">
 <div class="info" id="r1"></div>
-<h2 style="font-size:1.05rem;margin-top:22px">2) Pehla number dusre ka kitna percent hai?</h2>
-<input type="number" id="a2" placeholder="Pehla number"><br><br>
-<input type="number" id="b2" placeholder="Dusra number">
+<h2 style="font-size:1.05rem;margin-top:22px">2) What percent is one number of another?</h2>
+<input type="number" id="a2" placeholder="First number"><br><br>
+<input type="number" id="b2" placeholder="Second number">
 <div class="info" id="r2"></div>
-<h2 style="font-size:1.05rem;margin-top:22px">3) Percentage izafa ya kami</h2>
-<input type="number" id="a3" placeholder="Purani value"><br><br>
-<input type="number" id="b3" placeholder="Nayi value">
+<h2 style="font-size:1.05rem;margin-top:22px">3) Percentage increase or decrease</h2>
+<input type="number" id="a3" placeholder="Old value"><br><br>
+<input type="number" id="b3" placeholder="New value">
 <div class="info" id="r3"></div>
 </div>
 <section class="text">
-<h2>Percentage ka formula</h2>
-<p>X% of Y nikalne ke liye X ko 100 se taqseem karke Y se zarb dein. Percent maloom karne ke liye (pehla number ÷ dusra number) × 100 karein. Izafa ya kami ke liye (nayi value − purani value) ÷ purani value × 100 istemal hota hai. Discount, marks aur munafa nikalne mein yeh kaam aata hai.</p>
+<h2>Percentage formulas</h2>
+<p>To find X% of Y, divide X by 100 and multiply by Y. To find what percent A is of B, calculate (A ÷ B) × 100. For an increase or decrease, use (new value − old value) ÷ old value × 100. These formulas help with discounts, marks and profit.</p>
 </section>
-<p class="back"><a href="index.html">← Saare tools</a></p>
+<p class="back"><a href="index.html">← All tools</a></p>
 </main>
 <footer class="site">
 <p><a href="about.html">About</a> · <a href="privacy.html">Privacy Policy</a> · <a href="terms.html">Terms</a> · <a href="contact.html">Contact</a></p>
-<p>© 2026 Easy Tools Online. Sab tools free hain.</p>
+<p>© 2026 Easy Tools Online. All tools are free.</p>
 </footer>
 <script>
 var $=function(i){return document.getElementById(i)};
@@ -47,7 +47,7 @@ a=parseFloat($("a2").value);b=parseFloat($("b2").value);
 $("r2").textContent=(isNaN(a)||isNaN(b)||b===0)?"":a+" is "+fmt(a/b*100)+"% of "+b;
 a=parseFloat($("a3").value);b=parseFloat($("b3").value);
 if(isNaN(a)||isNaN(b)||a===0)$("r3").textContent="";
-else{var p=(b-a)/a*100;$("r3").textContent=(p>=0?"Izafa: ":"Kami: ")+fmt(Math.abs(p))+"%"}
+else{var p=(b-a)/a*100;$("r3").textContent=(p>=0?"Increase: ":"Decrease: ")+fmt(Math.abs(p))+"%"}
 }
 ["a1","b1","a2","b2","a3","b3"].forEach(function(i){$(i).oninput=calc});
 </script>
