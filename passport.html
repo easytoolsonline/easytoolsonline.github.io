@@ -3,41 +3,40 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Passport Size Photo Maker Online Free | Easy Tools Online</title>
+<title>Passport Size Photo Maker Online Free (35x45 mm) | Easy Tools Online</title>
 <meta name="description" content="Make passport size photos (35x45 mm) online for free. Crop, change background colour and download a single photo or a 4x6 print sheet. Photos stay on your device.">
-<style>
-body{font-family:system-ui,sans-serif;background:#f6f7fb;color:#1b1f2a;margin:0;padding:16px}
-a{color:#4f46e5}
-.box{max-width:520px;margin:20px auto;background:#fff;border:1px solid #e3e6ee;border-radius:14px;padding:18px;text-align:center}
-h1{font-size:1.4rem;margin:0 0 6px}
-.hint{color:#6b7280;margin:0 0 14px;font-size:.92rem}
-label{display:block;margin:12px 0 4px;color:#6b7280;font-size:.9rem;text-align:left}
-input[type=range],input[type=file]{width:100%}
-input[type=color]{width:60px;height:36px;border:0;padding:0;cursor:pointer}
-canvas{width:207px;max-width:100%;height:auto;border:1px solid #e3e6ee;border-radius:6px;margin-top:14px}
-.btn{background:#4f46e5;color:#fff;border:0;padding:12px 16px;border-radius:10px;font-size:1rem;cursor:pointer;margin:10px 4px 0}
-.btn.alt{background:#fff;color:#4f46e5;border:1px solid #4f46e5}
-.back{text-align:center}
-</style>
+<link rel="canonical" href="https://easytoolsonline.github.io/passport.html">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div class="box">
+<header class="site"><div class="wrap bar"><a class="logo" href="index.html">🛠️ Easy Tools Online</a><nav><a href="index.html">Home</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav></div></header>
+<main class="wrap">
+<div class="tool" style="text-align:center">
 <h1>Passport Size Photo</h1>
-<p class="hint">35 × 45 mm (300 DPI). Photo chunein, zoom aur position set karein. Photo aap ke device se bahar nahi jati.</p>
+<p class="hint">Make a 35 × 45 mm photo (300 DPI). Choose a photo, then adjust zoom and position. Your photo never leaves your device.</p>
 <input type="file" id="f" accept="image/*">
-<label>Zoom</label>
+<label style="text-align:left">Zoom</label>
 <input type="range" id="z" min="1" max="3" step="0.01" value="1">
-<label>Left / Right</label>
+<label style="text-align:left">Move left / right</label>
 <input type="range" id="x" min="-100" max="100" value="0">
-<label>Up / Down</label>
+<label style="text-align:left">Move up / down</label>
 <input type="range" id="y" min="-100" max="100" value="0">
-<label>Background colour</label>
-<div style="text-align:left"><input type="color" id="bg" value="#ffffff"></div>
-<canvas id="c" width="413" height="531" hidden></canvas><br>
+<label style="text-align:left">Background colour</label>
+<div style="text-align:left"><input type="color" id="bg" value="#ffffff" style="width:60px;height:36px;border:0;padding:0;cursor:pointer"></div>
+<canvas id="c" width="413" height="531" hidden style="width:207px"></canvas><br>
 <button class="btn" id="d1" hidden>Download 1 photo</button>
 <button class="btn alt" id="d6" hidden>Download 4x6 sheet (6 photos)</button>
 </div>
-<p class="back"><a href="index.html">← Saare tools</a></p>
+<section class="text">
+<h2>How to make a passport size photo</h2>
+<p>Upload a clear photo with your face in the centre. Use the zoom and position sliders so your head fits the frame, then choose a plain background colour. Download a single photo or a 4x6 inch sheet with 6 copies that you can print at any photo shop. Always check the exact size, background and face rules of the office that will receive the photo. To remove or replace a messy background first, try our <a href="bgremover.html">Background Remover</a>.</p>
+</section>
+<p class="back"><a href="index.html">← All tools</a></p>
+</main>
+<footer class="site">
+<p><a href="about.html">About</a> · <a href="privacy.html">Privacy Policy</a> · <a href="terms.html">Terms</a> · <a href="contact.html">Contact</a></p>
+<p>© 2026 Easy Tools Online. All tools are free.</p>
+</footer>
 <script>
 var img,name="passport";
 var $=function(i){return document.getElementById(i)};
