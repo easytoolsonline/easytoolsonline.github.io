@@ -1,49 +1,266 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>How to Compress a Photo to 100 KB (Free, No App) | Easy Tools Online</title>
-<meta name="description" content="Learn how to reduce a photo to 100 KB or 200 KB for online forms, using a free tool in your browser. Simple steps for phone and computer.">
-<link rel="canonical" href="https://easytoolsonline.github.io/compress-photo-to-100kb.html">
-<link rel="stylesheet" href="style.css">
+<title>Free Image Compressor Online – Reduce Photo Size in KB | Easy Tools Online</title>
+<meta name="description" content="Compress JPG and PNG photos online for free. Reduce image size to 50 KB, 100 KB or 200 KB without signup. Your photo never leaves your device.">
+<link rel="canonical" href="https://easytoolsonline.github.io/compressor.html">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {"@type":"Question","name":"Is my photo uploaded to a server?","acceptedAnswer":{"@type":"Answer","text":"No. The photo is processed inside your browser, on your phone or computer. It is never sent to us or anyone else."}},
+    {"@type":"Question","name":"Which image formats can I use?","acceptedAnswer":{"@type":"Answer","text":"You can select JPG and PNG photos. The compressed result is saved as a JPG."}},
+    {"@type":"Question","name":"Will the quality become bad?","acceptedAnswer":{"@type":"Answer","text":"Lowering quality removes some detail. Small reductions are usually hard to notice. Very low quality or very small width can make a photo blurry, so reduce step by step."}},
+    {"@type":"Question","name":"How do I make a photo 50 KB or 100 KB?","acceptedAnswer":{"@type":"Answer","text":"Enter your target size in KB and press Compress to target size, or lower the quality and maximum width a little at a time until the size is under your limit."}},
+    {"@type":"Question","name":"Is it free? Do I need to sign up?","acceptedAnswer":{"@type":"Answer","text":"It is completely free and there is no signup."}}
+  ]
+}
+</script>
+<style>
+  :root { --bg:#f6f7fb; --card:#fff; --text:#1c1f2a; --muted:#5b6275; --accent:#2563eb; --border:#dfe3ee; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#12141b; --card:#1b1e28; --text:#eef0f6; --muted:#a3aabd; --accent:#5b8cff; --border:#2c3040; }
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; background:var(--bg); color:var(--text); line-height:1.6; }
+  header { background:var(--card); border-bottom:1px solid var(--border); }
+  .bar { max-width:860px; margin:0 auto; padding:12px 16px; display:flex; flex-wrap:wrap; gap:12px; align-items:center; justify-content:space-between; }
+  .bar a { color:var(--text); text-decoration:none; }
+  .logo { font-weight:700; }
+  nav a { margin-left:14px; color:var(--muted); }
+  main { max-width:860px; margin:0 auto; padding:20px 16px 40px; }
+  h1 { font-size:1.8rem; margin:.4em 0 .3em; }
+  h2 { font-size:1.3rem; margin:1.6em 0 .4em; }
+  h3 { font-size:1.05rem; margin:1.2em 0 .2em; }
+  p, li { color:var(--text); }
+  .lead { color:var(--muted); }
+  .card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:18px; margin:16px 0; }
+  label { display:block; font-weight:600; margin:12px 0 4px; }
+  input[type=range] { width:100%; }
+  input[type=number] { width:140px; padding:8px; border:1px solid var(--border); border-radius:8px; background:var(--bg); color:var(--text); font-size:1rem; }
+  button { background:var(--accent); color:#fff; border:0; border-radius:8px; padding:10px 16px; font-size:1rem; cursor:pointer; margin:8px 8px 0 0; }
+  button.secondary { background:transparent; color:var(--accent); border:1px solid var(--accent); }
+  button:disabled { opacity:.5; cursor:not-allowed; }
+  .row { display:flex; flex-wrap:wrap; gap:16px; }
+  .row > div { flex:1 1 220px; }
+  #info { margin-top:12px; font-weight:600; }
+  #preview { max-width:100%; height:auto; margin-top:12px; border-radius:8px; border:1px solid var(--border); display:none; }
+  #dl { display:none; }
+  footer { max-width:860px; margin:0 auto; padding:20px 16px 40px; color:var(--muted); font-size:.9rem; }
+  footer a { color:var(--muted); }
+  a { color:var(--accent); }
+</style>
 </head>
 <body>
-<header class="site"><div class="wrap bar"><a class="logo" href="index.html">🛠️ Easy Tools Online</a><nav><a href="index.html">Home</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav></div></header>
-<main class="wrap"><article class="page">
-<h1>How to Compress a Photo to 100 KB</h1>
-<p>Many online forms for jobs, exams, admissions and visas ask for a photo under 100 KB or 200 KB. Phone photos are usually 2 MB or more, so they get rejected. Here is how to shrink a photo to the size you need for free, without installing any app.</p>
 
-<h2>Step by step</h2>
-<ol>
-<li>Open our free <a href="compressor.html">Image Compressor</a>.</li>
-<li>Click the file box and choose your photo from your phone or computer.</li>
-<li>The tool shows the size before and after. Move the <b>Quality</b> slider lower to make the file smaller.</li>
-<li>If the file is still too big, lower the <b>Maximum width</b> slider as well.</li>
-<li>When the size is under your limit (for example 100 KB), click <b>Download compressed photo</b>.</li>
-</ol>
+<header>
+  <div class="bar">
+    <a class="logo" href="index.html">🛠️ Easy Tools Online</a>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </div>
+</header>
 
-<h2>Tips to reach the exact size</h2>
-<p>Start with quality at 70% and check the size. If it is above your limit, try 50% and then 40%. Reducing the width to around 800 pixels makes a big difference and still looks fine for forms. Do not go too low, or the face may look blurry and the form may reject it.</p>
+<main>
+  <h1>Image Compressor</h1>
+  <p class="lead">Reduce the size of your photo in KB. Your photo stays on your phone or computer and is never uploaded.</p>
 
-<h2>Is it safe?</h2>
-<p>Yes. The tool works inside your browser, so your photo is not uploaded to any server. Read our <a href="privacy.html">Privacy Policy</a> for details.</p>
+  <div class="card">
+    <label for="file">Choose a photo (JPG or PNG)</label>
+    <input type="file" id="file" accept="image/jpeg,image/png">
 
-<h2>Need a different size or format?</h2>
-<p>If the form needs a passport size photo, use our <a href="passport.html">Passport Photo maker</a>. If you need to send several photos as one file, use <a href="pdf.html">Image to PDF</a>. If the background is messy, try the <a href="bgremover.html">Background Remover</a> first.</p>
+    <div class="row">
+      <div>
+        <label for="q">Quality: <span id="qv">70</span>%</label>
+        <input type="range" id="q" min="10" max="95" value="70">
+      </div>
+      <div>
+        <label for="w">Maximum width (px): <span id="wv">1600</span></label>
+        <input type="range" id="w" min="200" max="4000" step="50" value="1600">
+      </div>
+    </div>
 
-<h2>Frequently asked questions</h2>
-<p><b>Will the quality drop?</b> A little, but at 60 to 70% most photos still look sharp for forms.</p>
-<p><b>Does it work on a phone?</b> Yes. Open the page in your phone browser and choose a photo from your gallery.</p>
-<p><b>Is it really free?</b> Yes, there is no signup and no limit.</p>
+    <button id="go" disabled>Compress</button>
 
-<p style="margin-top:24px"><a class="btn" href="compressor.html" style="text-decoration:none;display:inline-block">Open the Image Compressor</a></p>
-</article>
-<p class="back"><a href="index.html">← All tools</a></p>
+    <label for="target">Or reach a target size (KB)</label>
+    <input type="number" id="target" min="10" max="5000" value="100">
+    <button id="goTarget" class="secondary" disabled>Compress to target size</button>
+
+    <div id="info" aria-live="polite"></div>
+    <img id="preview" alt="Compressed photo preview">
+    <div><button id="dl">Download compressed photo</button></div>
+  </div>
+
+  <h2>How to compress an image</h2>
+  <p>Choose a photo, then lower the quality or the maximum width until the file size is what you need. The result is saved as a JPG. Many online forms ask for photos under 100 KB or 200 KB, and this tool helps you reach those limits. You can also make a <a href="passport.html">passport size photo</a> or turn images into a <a href="pdf.html">PDF</a>.</p>
+
+  <h2>How to reduce a photo to 100 KB or less</h2>
+  <ol>
+    <li>Tap <strong>Choose a photo</strong> and select your JPG or PNG image.</li>
+    <li>Type your limit (for example 100) in the target size box and press <strong>Compress to target size</strong>.</li>
+    <li>Or use the sliders: lower the <strong>Quality</strong> (try 60, then 50), then lower the <strong>Maximum width</strong> (try 1200, then 800).</li>
+    <li>Check the new file size shown under the buttons.</li>
+    <li>Press <strong>Download compressed photo</strong> and upload it to your form.</li>
+  </ol>
+
+  <h2>Which settings should I use?</h2>
+  <p>Every photo is different, so these are only starting points:</p>
+  <ul>
+    <li><strong>Under 200 KB:</strong> quality around 70, width 1200 to 1600.</li>
+    <li><strong>Under 100 KB:</strong> quality around 60, width 800 to 1000.</li>
+    <li><strong>Under 50 KB:</strong> quality around 40 to 50, width 600 or less.</li>
+  </ul>
+
+  <h2>Where is this useful?</h2>
+  <p>Job application forms, university admissions, exam registration, CNIC or ID uploads, visa and passport portals, and email attachments that have a size limit.</p>
+
+  <h2>Frequently asked questions</h2>
+
+  <h3>Is my photo uploaded to a server?</h3>
+  <p>No. The photo is processed inside your browser, on your phone or computer. It is never sent to us or anyone else.</p>
+
+  <h3>Which image formats can I use?</h3>
+  <p>You can select JPG and PNG photos. The compressed result is saved as a JPG.</p>
+
+  <h3>Will the quality become bad?</h3>
+  <p>Lowering quality removes some detail. Small reductions are usually hard to notice. Very low quality or very small width can make a photo blurry, so reduce step by step.</p>
+
+  <h3>How do I make a photo 50 KB or 100 KB?</h3>
+  <p>Enter your target size in KB and press <em>Compress to target size</em>, or lower the quality and maximum width a little at a time until the size is under your limit.</p>
+
+  <h3>Is it free? Do I need to sign up?</h3>
+  <p>It is completely free and there is no signup.</p>
+
+  <h2>Photo ka size kam kaise karein</h2>
+  <p>Agar kisi form mein photo 50 KB, 100 KB ya 200 KB se kam mangi gayi hai, to upar photo choose karein, target size likhein ya quality aur width kam karein, aur compress ki hui photo download kar lein. Yeh kaam mobile aur computer dono par ho jata hai.</p>
+
+  <h2>Related guides and tools</h2>
+  <ul>
+    <li><a href="compress-photo-to-100kb.html">Step-by-step guide: how to compress a photo to 100 KB</a></li>
+    <li><a href="passport.html">Passport size photo maker (35x45 mm)</a></li>
+    <li><a href="pdf.html">Image to PDF converter</a></li>
+    <li><a href="bgremover.html">Background remover</a></li>
+  </ul>
+
+  <p><a href="index.html">← All tools</a></p>
 </main>
-<footer class="site">
-<p><a href="about.html">About</a> · <a href="privacy.html">Privacy Policy</a> · <a href="terms.html">Terms</a> · <a href="contact.html">Contact</a></p>
-<p>© 2026 Easy Tools Online. All tools are free.</p>
+
+<footer>
+  <a href="about.html">About</a> · <a href="privacy.html">Privacy Policy</a> · <a href="terms.html">Terms</a> · <a href="contact.html">Contact</a>
+  <p>© 2026 Easy Tools Online. All tools are free.</p>
 </footer>
+
+<script>
+(function () {
+  var fileInput = document.getElementById('file');
+  var q = document.getElementById('q'), qv = document.getElementById('qv');
+  var w = document.getElementById('w'), wv = document.getElementById('wv');
+  var go = document.getElementById('go'), goT = document.getElementById('goTarget');
+  var target = document.getElementById('target');
+  var info = document.getElementById('info');
+  var preview = document.getElementById('preview');
+  var dl = document.getElementById('dl');
+  var img = null, origSize = 0, origName = 'photo', resultBlob = null, lastUrl = null;
+
+  q.addEventListener('input', function () { qv.textContent = q.value; });
+  w.addEventListener('input', function () { wv.textContent = w.value; });
+
+  function kb(n) { return (n / 1024).toFixed(1) + ' KB'; }
+
+  fileInput.addEventListener('change', function () {
+    var f = fileInput.files[0];
+    if (!f) return;
+    origSize = f.size;
+    origName = f.name.replace(/\.[^.]+$/, '');
+    var url = URL.createObjectURL(f);
+    var im = new Image();
+    im.onload = function () {
+      img = im;
+      go.disabled = false; goT.disabled = false;
+      info.textContent = 'Original size: ' + kb(origSize) + ' (' + im.naturalWidth + ' × ' + im.naturalHeight + ' px)';
+      preview.style.display = 'none'; dl.style.display = 'none';
+      URL.revokeObjectURL(url);
+    };
+    im.onerror = function () { info.textContent = 'Could not read this image. Please choose a JPG or PNG.'; };
+    im.src = url;
+  });
+
+  function draw(maxW) {
+    var scale = Math.min(1, maxW / img.naturalWidth);
+    var cw = Math.max(1, Math.round(img.naturalWidth * scale));
+    var ch = Math.max(1, Math.round(img.naturalHeight * scale));
+    var c = document.createElement('canvas');
+    c.width = cw; c.height = ch;
+    var ctx = c.getContext('2d');
+    ctx.fillStyle = '#fff';
+    ctx.fillRect(0, 0, cw, ch);
+    ctx.drawImage(img, 0, 0, cw, ch);
+    return c;
+  }
+
+  function toBlob(canvas, quality) {
+    return new Promise(function (res) { canvas.toBlob(res, 'image/jpeg', quality); });
+  }
+
+  function show(blob, canvas) {
+    resultBlob = blob;
+    if (lastUrl) URL.revokeObjectURL(lastUrl);
+    lastUrl = URL.createObjectURL(blob);
+    preview.src = lastUrl;
+    preview.style.display = 'block';
+    dl.style.display = 'inline-block';
+    info.textContent = 'Original: ' + kb(origSize) + '  →  Compressed: ' + kb(blob.size) + ' (' + canvas.width + ' × ' + canvas.height + ' px)';
+  }
+
+  go.addEventListener('click', async function () {
+    if (!img) return;
+    var canvas = draw(parseInt(w.value, 10));
+    var blob = await toBlob(canvas, parseInt(q.value, 10) / 100);
+    show(blob, canvas);
+  });
+
+  goT.addEventListener('click', async function () {
+    if (!img) return;
+    var limit = parseFloat(target.value) * 1024;
+    if (!limit || limit < 5000) { info.textContent = 'Please enter a target size of at least 10 KB.'; return; }
+    info.textContent = 'Working…';
+    var width = Math.min(parseInt(w.value, 10), img.naturalWidth);
+    var best = null, bestCanvas = null;
+    for (var attempt = 0; attempt < 12; attempt++) {
+      var canvas = draw(width);
+      var lo = 0.1, hi = 0.95, found = null;
+      for (var i = 0; i < 7; i++) {
+        var mid = (lo + hi) / 2;
+        var b = await toBlob(canvas, mid);
+        if (b.size <= limit) { found = b; lo = mid; } else { hi = mid; }
+      }
+      if (found) { best = found; bestCanvas = canvas; break; }
+      width = Math.round(width * 0.85);
+      if (width < 100) break;
+    }
+    if (best) {
+      show(best, bestCanvas);
+    } else {
+      info.textContent = 'Could not reach that size. Try a larger target.';
+    }
+  });
+
+  dl.addEventListener('click', function () {
+    if (!resultBlob) return;
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(resultBlob);
+    a.download = origName + '-compressed.jpg';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+  });
+})();
+</script>
 </body>
 </html>
