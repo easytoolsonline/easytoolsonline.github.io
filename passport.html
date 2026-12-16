@@ -1,81 +1,437 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Passport Size Photo Maker Online Free (35x45 mm) | Easy Tools Online</title>
-<meta name="description" content="Make passport size photos (35x45 mm) online for free. Crop, change background colour and download a single photo or a 4x6 print sheet. Photos stay on your device.">
+
+<title>Free Passport Size Photo Maker Online - 35x45 mm, 300 DPI</title>
+
+<meta name="description" content="Create passport size photos online for free. Make 35x45 mm photos at 300 DPI, adjust zoom, change background colour and download a 4x6 print sheet.">
+
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="googlebot" content="index, follow">
+<meta name="author" content="Easy Tools Online">
+<meta name="theme-color" content="#111827">
+
 <link rel="canonical" href="https://easytoolsonline.github.io/passport.html">
+
+<meta property="og:title" content="Free Passport Size Photo Maker Online">
+<meta property="og:description" content="Create 35x45 mm passport photos online. Change background, adjust position and download print-ready photos.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://easytoolsonline.github.io/passport.html">
+<meta property="og:site_name" content="Easy Tools Online">
+
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Passport Size Photo Maker Online">
+<meta name="twitter:description" content="Create passport size photos online for free with 35x45 mm dimensions.">
+
 <link rel="stylesheet" href="style.css">
-</head>
-<body>
-<header class="site"><div class="wrap bar"><a class="logo" href="index.html">🛠️ Easy Tools Online</a><nav><a href="index.html">Home</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav></div></header>
-<main class="wrap">
-<div class="tool" style="text-align:center">
-<h1>Passport Size Photo</h1>
-<p class="hint">Make a 35 × 45 mm photo (300 DPI). Choose a photo, then adjust zoom and position. Your photo never leaves your device.</p>
-<input type="file" id="f" accept="image/*">
-<label style="text-align:left">Zoom</label>
-<input type="range" id="z" min="1" max="3" step="0.01" value="1">
-<label style="text-align:left">Move left / right</label>
-<input type="range" id="x" min="-100" max="100" value="0">
-<label style="text-align:left">Move up / down</label>
-<input type="range" id="y" min="-100" max="100" value="0">
-<label style="text-align:left">Background colour</label>
-<div style="text-align:left"><input type="color" id="bg" value="#ffffff" style="width:60px;height:36px;border:0;padding:0;cursor:pointer"></div>
-<canvas id="c" width="413" height="531" hidden style="width:207px"></canvas><br>
-<button class="btn" id="d1" hidden>Download 1 photo</button>
-<button class="btn alt" id="d6" hidden>Download 4x6 sheet (6 photos)</button>
-</div>
-<section class="text">
-<h2>How to make a passport size photo</h2>
-<p>Upload a clear photo with your face in the centre. Use the zoom and position sliders so your head fits the frame, then choose a plain background colour. Download a single photo or a 4x6 inch sheet with 6 copies that you can print at any photo shop. Always check the exact size, background and face rules of the office that will receive the photo. To remove or replace a messy background first, try our <a href="bgremover.html">Background Remover</a>.</p>
-</section>
-<p class="back"><a href="index.html">← All tools</a></p>
-</main>
-<footer class="site">
-<p><a href="about.html">About</a> · <a href="privacy.html">Privacy Policy</a> · <a href="terms.html">Terms</a> · <a href="contact.html">Contact</a></p>
-<p>© 2026 Easy Tools Online. All tools are free.</p>
-</footer>
-<script>
-var img,name="passport";
-var $=function(i){return document.getElementById(i)};
-var c=$("c"),g=c.getContext("2d");
-function draw(){
-if(!img)return;
-var W=413,H=531;
-g.fillStyle=$("bg").value;g.fillRect(0,0,W,H);
-var z=+$("z").value,s=Math.max(W/img.width,H/img.height)*z,w=img.width*s,h=img.height*s;
-var ox=(W-w)/2+(+$("x").value)/100*(w-W)/2;
-var oy=(H-h)/2+(+$("y").value)/100*(h-H)/2;
-g.drawImage(img,ox,oy,w,h);
-c.hidden=false;$("d1").hidden=false;$("d6").hidden=false;
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Free Passport Size Photo Maker",
+  "url": "https://easytoolsonline.github.io/passport.html",
+  "applicationCategory": "MultimediaApplication",
+  "operatingSystem": "Any",
+  "description": "Create 35x45 mm passport size photos with background colour adjustment and photo printing options.",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
 }
-function save(canvas,file){
-canvas.toBlob(function(b){
-var u=URL.createObjectURL(b),a=document.createElement("a");
-a.href=u;a.download=file;
-document.body.appendChild(a);a.click();a.remove();
-},"image/jpeg",0.95);
-}
-$("f").onchange=function(e){
-var f=e.target.files[0];if(!f)return;
-name=f.name.replace(/\.[^.]+$/,"")+"-passport";
-var i=new Image();
-i.onload=function(){img=i;draw()};
-i.src=URL.createObjectURL(f);
-};
-["z","x","y","bg"].forEach(function(id){$(id).oninput=draw});
-$("d1").onclick=function(){save(c,name+".jpg")};
-$("d6").onclick=function(){
-var s=document.createElement("canvas");s.width=1200;s.height=1800;
-var x=s.getContext("2d");
-x.fillStyle="#fff";x.fillRect(0,0,1200,1800);
-for(var r=0;r<3;r++)for(var k=0;k<2;k++){
-x.drawImage(c,100+k*487,60+r*579,413,531);
-}
-save(s,name+"-4x6-sheet.jpg");
-};
 </script>
+
+<style>
+.photo-tool {
+  max-width:650px;
+  margin:20px auto;
+  text-align:center;
+}
+
+.photo-tool canvas {
+  max-width:100%;
+  height:auto;
+  border:1px solid #aaa;
+  border-radius:8px;
+  margin:15px auto;
+}
+
+.photo-tool input[type=range] {
+  width:100%;
+}
+
+.photo-tool label {
+  display:block;
+  text-align:left;
+  font-weight:600;
+  margin:14px 0 5px;
+}
+
+.photo-tool button {
+  margin:8px 5px;
+}
+
+.photo-tool .controls {
+  text-align:left;
+}
+
+.photo-tool .hint {
+  color:inherit;
+  opacity:.8;
+}
+</style>
+
+</head>
+
+<body>
+
+<header class="site">
+<div class="wrap bar">
+<a class="logo" href="index.html">🛠️ Easy Tools Online</a>
+<nav>
+<a href="index.html">Home</a>
+<a href="about.html">About</a>
+<a href="contact.html">Contact</a>
+</nav>
+</div>
+</header>
+
+<main class="wrap">
+
+<div class="tool photo-tool">
+
+<h1>Free Passport Size Photo Maker Online</h1>
+
+<p class="hint">
+Create a 35 × 45 mm passport size photo at 300 DPI.
+Upload your picture, adjust zoom and position,
+choose a background colour and download your photo.
+</p>
+
+<div class="controls">
+
+<label for="f">Choose Your Photo</label>
+<input type="file" id="f" accept="image/jpeg,image/png,image/webp">
+
+<label for="z">Zoom</label>
+<input type="range" id="z" min="1" max="3" step="0.01" value="1">
+
+<label for="x">Move Left / Right</label>
+<input type="range" id="x" min="-100" max="100" value="0">
+
+<label for="y">Move Up / Down</label>
+<input type="range" id="y" min="-100" max="100" value="0">
+
+<label for="bg">Background Colour</label>
+
+<div>
+<input type="color" id="bg" value="#ffffff"
+style="width:60px;height:36px;border:0;padding:0;cursor:pointer">
+</div>
+
+</div>
+
+<canvas id="c" width="413" height="531" hidden></canvas>
+
+<br>
+
+<button class="btn" id="d1" hidden>
+Download 1 Photo
+</button>
+
+<button class="btn alt" id="d6" hidden>
+Download 4x6 Sheet (6 Photos)
+</button>
+
+<p id="status" aria-live="polite"></p>
+
+</div>
+
+<section class="text">
+
+<h2>How to Make a Passport Size Photo Online</h2>
+
+<p>
+Use our free passport size photo maker to create
+a 35 × 45 mm photograph. Upload a clear photo,
+adjust the zoom and position, choose a suitable
+background colour and download your result.
+</p>
+
+<ol>
+<li>Upload a clear JPG, PNG or WebP photo.</li>
+<li>Adjust zoom to fit your face inside the frame.</li>
+<li>Move the photo left, right, up or down.</li>
+<li>Choose a background colour.</li>
+<li>Download a single photo or a 4x6 print sheet.</li>
+</ol>
+
+<h2>Passport Photo Size: 35 × 45 mm</h2>
+
+<p>
+The standard output of this tool is 35 × 45 mm.
+The image canvas is 413 × 531 pixels, approximately
+300 DPI. Always confirm the exact photo dimensions
+and requirements of the organization receiving your photo.
+</p>
+
+<h2>Features of Our Passport Photo Maker</h2>
+
+<ul>
+<li>Create 35 × 45 mm passport photos.</li>
+<li>Adjust photo zoom and position.</li>
+<li>Change the background colour.</li>
+<li>Download one passport size photo.</li>
+<li>Create a 4x6 inch sheet containing six copies.</li>
+<li>Free to use without registration.</li>
+<li>Works in supported mobile and desktop browsers.</li>
+</ul>
+
+<h2>How to Make a Passport Photo at Home</h2>
+
+<p>
+You can make a passport photo at home using a mobile
+phone or computer. Choose a well-lit photograph with
+your face clearly visible. Use this tool to adjust
+the framing and select a plain background.
+</p>
+
+<p>
+For additional background editing, try our
+<a href="bgremover.html">Background Remover</a>.
+You can also reduce your image file size using
+our <a href="compressor.html">Image Compressor</a>.
+</p>
+
+<h2>Frequently Asked Questions</h2>
+
+<h3>Is this passport photo maker free?</h3>
+<p>
+Yes. You can create and download passport size photos
+without paying or creating an account.
+</p>
+
+<h3>What is the passport photo size?</h3>
+<p>
+This tool creates a photo with dimensions of
+35 × 45 mm using a 413 × 531 pixel canvas.
+</p>
+
+<h3>Can I change the photo background?</h3>
+<p>
+Yes. Use the background colour picker to select
+a plain background colour.
+</p>
+
+<h3>Can I download multiple passport photos?</h3>
+<p>
+Yes. Select the 4x6 sheet option to download
+six copies arranged on one print sheet.
+</p>
+
+<h3>Can I use this tool on my mobile phone?</h3>
+<p>
+Yes. You can use the tool through a supported
+mobile browser or desktop browser.
+</p>
+
+<h3>Are my photos uploaded to a server?</h3>
+<p>
+The photo editing is performed in your browser.
+Your selected photo is not intentionally uploaded
+to our website server.
+</p>
+
+<h2>More Free Online Tools</h2>
+
+<ul>
+<li><a href="compressor.html">Image Compressor</a></li>
+<li><a href="pdf.html">Image to PDF Converter</a></li>
+<li><a href="bgremover.html">Background Remover</a></li>
+<li><a href="qr.html">QR Code Generator</a></li>
+<li><a href="index.html">Explore All Free Online Tools</a></li>
+</ul>
+
+<p class="back">
+<a href="index.html">← Back to All Tools</a>
+</p>
+
+</section>
+
+</main>
+
+<footer class="site">
+<p>
+<a href="about.html">About</a> ·
+<a href="privacy.html">Privacy Policy</a> ·
+<a href="terms.html">Terms</a> ·
+<a href="contact.html">Contact</a>
+</p>
+<p>© 2026 Easy Tools Online. All Rights Reserved.</p>
+</footer>
+
+<script>
+
+var img, name = "passport";
+
+var $ = function(i) {
+return document.getElementById(i);
+};
+
+var c = $("c");
+var g = c.getContext("2d");
+
+function draw() {
+
+if (!img) return;
+
+var W = 413;
+var H = 531;
+
+g.fillStyle = $("bg").value;
+g.fillRect(0, 0, W, H);
+
+var z = +$("z").value;
+
+var s = Math.max(
+W / img.width,
+H / img.height
+) * z;
+
+var w = img.width * s;
+var h = img.height * s;
+
+var ox = (W - w) / 2 +
+(+$("x").value) / 100 * (w - W) / 2;
+
+var oy = (H - h) / 2 +
+(+$("y").value) / 100 * (h - H) / 2;
+
+g.drawImage(img, ox, oy, w, h);
+
+c.hidden = false;
+$("d1").hidden = false;
+$("d6").hidden = false;
+
+$("status").textContent =
+"Photo ready. Download your passport photo.";
+
+}
+
+function save(canvas, file) {
+
+canvas.toBlob(function(b) {
+
+if (!b) {
+$("status").textContent = "Could not create image.";
+return;
+}
+
+var u = URL.createObjectURL(b);
+var a = document.createElement("a");
+
+a.href = u;
+a.download = file;
+
+document.body.appendChild(a);
+a.click();
+a.remove();
+
+setTimeout(function() {
+URL.revokeObjectURL(u);
+}, 1000);
+
+}, "image/jpeg", 0.95);
+
+}
+
+$("f").onchange = function(e) {
+
+var f = e.target.files[0];
+
+if (!f) return;
+
+if (!["image/jpeg","image/png","image/webp"].includes(f.type)) {
+$("status").textContent = "Please choose a JPG, PNG or WebP photo.";
+return;
+}
+
+if (img && img.src) {
+URL.revokeObjectURL(img.src);
+}
+
+name = f.name.replace(/\.[^.]+$/, "") + "-passport";
+
+var i = new Image();
+var url = URL.createObjectURL(f);
+
+i.onload = function() {
+
+img = i;
+img.src = url;
+
+$("z").value = 1;
+$("x").value = 0;
+$("y").value = 0;
+
+draw();
+
+};
+
+i.onerror = function() {
+
+URL.revokeObjectURL(url);
+$("status").textContent = "Could not open this photo.";
+
+};
+
+i.src = url;
+
+};
+
+["z","x","y","bg"].forEach(function(id) {
+$(id).oninput = draw;
+});
+
+$("d1").onclick = function() {
+save(c, name + ".jpg");
+};
+
+$("d6").onclick = function() {
+
+var s = document.createElement("canvas");
+
+s.width = 1200;
+s.height = 1800;
+
+var x = s.getContext("2d");
+
+x.fillStyle = "#fff";
+x.fillRect(0, 0, 1200, 1800);
+
+for (var r = 0; r < 3; r++) {
+for (var k = 0; k < 2; k++) {
+
+x.drawImage(
+c,
+100 + k * 487,
+60 + r * 579,
+413,
+531
+);
+
+}
+}
+
+save(s, name + "-4x6-sheet.jpg");
+
+};
+
+</script>
+
 </body>
 </html>
