@@ -1,60 +1,338 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Image to PDF Converter Online Free | Easy Tools Online</title>
-<meta name="description" content="Convert JPG and PNG images to PDF online for free. Combine many photos into one A4 PDF. No signup, photos stay on your device.">
+
+<title>Free Image to PDF Converter Online - JPG & PNG to PDF</title>
+
+<meta name="description" content="Convert JPG and PNG images to PDF online for free. Combine multiple photos into one A4 PDF document. No signup required.">
+
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="googlebot" content="index, follow">
+<meta name="author" content="Easy Tools Online">
+<meta name="theme-color" content="#111827">
+
 <link rel="canonical" href="https://easytoolsonline.github.io/pdf.html">
+
+<meta property="og:title" content="Free Image to PDF Converter Online">
+<meta property="og:description" content="Convert multiple JPG and PNG photos into one A4 PDF document for free.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://easytoolsonline.github.io/pdf.html">
+<meta property="og:site_name" content="Easy Tools Online">
+
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Image to PDF Converter Online">
+<meta name="twitter:description" content="Convert photos into PDF documents online for free.">
+
 <link rel="stylesheet" href="style.css">
+
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
-</head>
-<body>
-<header class="site"><div class="wrap bar"><a class="logo" href="index.html">🛠️ Easy Tools Online</a><nav><a href="index.html">Home</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav></div></header>
-<main class="wrap">
-<div class="tool">
-<h1>Image to PDF</h1>
-<p class="hint">Choose one or more photos and combine them into a single A4 PDF. Your photos never leave your device.</p>
-<input type="file" id="f" accept="image/*" multiple>
-<div class="info" id="info"></div>
-<button class="btn" id="go" hidden>Create and download PDF</button>
-</div>
-<section class="text">
-<h2>How to convert images to PDF</h2>
-<p>Select your JPG or PNG photos, then click the button. Each photo becomes one A4 page, in the order you selected them. This is useful for sending ID cards, certificates, receipts and documents as one file. You can shrink large photos first with our <a href="compressor.html">Image Compressor</a>.</p>
-</section>
-<p class="back"><a href="index.html">← All tools</a></p>
-</main>
-<footer class="site">
-<p><a href="about.html">About</a> · <a href="privacy.html">Privacy Policy</a> · <a href="terms.html">Terms</a> · <a href="contact.html">Contact</a></p>
-<p>© 2026 Easy Tools Online. All tools are free.</p>
-</footer>
-<script>
-var files=[];
-var $=function(i){return document.getElementById(i)};
-function load(f){return new Promise(function(ok,no){var i=new Image();i.onload=function(){ok(i)};i.onerror=no;i.src=URL.createObjectURL(f)})}
-$("f").onchange=function(e){
-files=Array.prototype.slice.call(e.target.files);
-$("info").textContent=files.length+" photo(s) selected";
-$("go").hidden=!files.length;
-};
-$("go").onclick=async function(){
-var J=window.jspdf&&window.jspdf.jsPDF;
-if(!J){alert("The PDF library did not load. Please refresh the page.");return}
-var doc=new J({unit:"mm",format:"a4"}),PW=210,PH=297,M=10;
-for(var n=0;n<files.length;n++){
-var im=await load(files[n]),c=document.createElement("canvas");
-c.width=im.width;c.height=im.height;
-var x=c.getContext("2d");
-x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0);
-var r=Math.min((PW-2*M)/im.width,(PH-2*M)/im.height),w=im.width*r,h=im.height*r;
-if(n)doc.addPage();
-doc.addImage(c.toDataURL("image/jpeg",0.9),"JPEG",(PW-w)/2,(PH-h)/2,w,h);
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Free Image to PDF Converter",
+  "url": "https://easytoolsonline.github.io/pdf.html",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any",
+  "description": "Convert multiple JPG and PNG images into an A4 PDF document online.",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
 }
-var u=URL.createObjectURL(doc.output("blob")),a=document.createElement("a");
-a.href=u;a.download="images.pdf";
-document.body.appendChild(a);a.click();a.remove();
-};
 </script>
+
+</head>
+
+<body>
+
+<header class="site">
+<div class="wrap bar">
+<a class="logo" href="index.html">🛠️ Easy Tools Online</a>
+<nav>
+<a href="index.html">Home</a>
+<a href="about.html">About</a>
+<a href="contact.html">Contact</a>
+</nav>
+</div>
+</header>
+
+<main class="wrap">
+
+<section class="tool">
+
+<h1>Free Image to PDF Converter Online</h1>
+
+<p class="hint">
+Convert JPG and PNG photos into a single PDF document.
+Select multiple images and create an A4 PDF file for free.
+Your photos are processed in your browser.
+</p>
+
+<label for="f"><strong>Choose Your Photos</strong></label>
+<br><br>
+
+<input type="file" id="f" accept="image/jpeg,image/png" multiple>
+
+<div class="info" id="info" aria-live="polite"></div>
+
+<button class="btn" id="go" hidden>
+Create and Download PDF
+</button>
+
+</section>
+
+<section class="text">
+
+<h2>How to Convert Images to PDF Online</h2>
+
+<p>
+Our free Image to PDF Converter helps you combine multiple
+JPG and PNG images into one PDF document. Each selected
+photo is placed on a separate A4 page.
+</p>
+
+<ol>
+<li>Click Choose Your Photos.</li>
+<li>Select one or more JPG or PNG images.</li>
+<li>Check the number of selected photos.</li>
+<li>Click Create and Download PDF.</li>
+<li>Your PDF document will be downloaded automatically.</li>
+</ol>
+
+<h2>Features of Our Image to PDF Converter</h2>
+
+<ul>
+<li>Convert JPG images into PDF.</li>
+<li>Convert PNG images into PDF.</li>
+<li>Combine multiple photos into one PDF.</li>
+<li>Create A4-sized PDF pages.</li>
+<li>Use the tool without creating an account.</li>
+<li>Works on supported mobile phones and computers.</li>
+</ul>
+
+<h2>Where Can You Use Image to PDF Conversion?</h2>
+
+<p>
+You can use this tool to combine ID card photos,
+educational certificates, receipts, scanned documents,
+assignments and other pictures into one PDF file.
+</p>
+
+<h2>Frequently Asked Questions</h2>
+
+<h3>Is this Image to PDF Converter free?</h3>
+<p>
+Yes. You can convert images into PDF documents for free.
+No signup is required.
+</p>
+
+<h3>Can I convert multiple images into one PDF?</h3>
+<p>
+Yes. Select multiple images and the tool will place
+each image on a separate page in one PDF document.
+</p>
+
+<h3>Which image formats are supported?</h3>
+<p>
+This tool supports JPG and PNG images.
+</p>
+
+<h3>Does the tool work on mobile phones?</h3>
+<p>
+Yes. You can use it in a supported mobile browser
+or on a computer.
+</p>
+
+<h3>Are my photos uploaded to a server?</h3>
+<p>
+The conversion is performed in your browser.
+The selected photos are not intentionally uploaded
+to our website server.
+</p>
+
+<h2>More Free Online Tools</h2>
+
+<ul>
+<li><a href="compressor.html">Image Compressor</a></li>
+<li><a href="passport.html">Passport Size Photo Maker</a></li>
+<li><a href="bgremover.html">Background Remover</a></li>
+<li><a href="qr.html">QR Code Generator</a></li>
+<li><a href="index.html">Explore All Free Tools</a></li>
+</ul>
+
+<p class="back">
+<a href="index.html">← Back to All Tools</a>
+</p>
+
+</section>
+
+</main>
+
+<footer class="site">
+
+<p>
+<a href="about.html">About</a> ·
+<a href="privacy.html">Privacy Policy</a> ·
+<a href="terms.html">Terms</a> ·
+<a href="contact.html">Contact</a>
+</p>
+
+<p>© 2026 Easy Tools Online. All Rights Reserved.</p>
+
+</footer>
+
+<script>
+
+var files = [];
+
+var $ = function(i) {
+return document.getElementById(i);
+};
+
+function load(f) {
+return new Promise(function(ok, no) {
+
+var i = new Image();
+
+i.onload = function() {
+ok(i);
+};
+
+i.onerror = function() {
+no(new Error("Image loading failed"));
+};
+
+var url = URL.createObjectURL(f);
+
+i.onload = function() {
+URL.revokeObjectURL(url);
+ok(i);
+};
+
+i.onerror = function() {
+URL.revokeObjectURL(url);
+no(new Error("Image loading failed"));
+};
+
+i.src = url;
+
+});
+}
+
+$("f").onchange = function(e) {
+
+files = Array.prototype.slice.call(e.target.files);
+
+$("info").textContent =
+files.length + " photo(s) selected";
+
+$("go").hidden = !files.length;
+
+};
+
+$("go").onclick = async function() {
+
+var J = window.jspdf && window.jspdf.jsPDF;
+
+if (!J) {
+alert("The PDF library did not load. Please refresh the page.");
+return;
+}
+
+if (!files.length) {
+alert("Please select at least one photo.");
+return;
+}
+
+var button = $("go");
+
+button.disabled = true;
+button.textContent = "Creating PDF...";
+
+try {
+
+var doc = new J({
+unit: "mm",
+format: "a4"
+});
+
+var PW = 210;
+var PH = 297;
+var M = 10;
+
+for (var n = 0; n < files.length; n++) {
+
+var im = await load(files[n]);
+
+var c = document.createElement("canvas");
+
+c.width = im.width;
+c.height = im.height;
+
+var x = c.getContext("2d");
+
+x.fillStyle = "#fff";
+x.fillRect(0, 0, c.width, c.height);
+
+x.drawImage(im, 0, 0);
+
+var r = Math.min(
+(PW - 2 * M) / im.width,
+(PH - 2 * M) / im.height
+);
+
+var w = im.width * r;
+var h = im.height * r;
+
+if (n) {
+doc.addPage();
+}
+
+doc.addImage(
+c.toDataURL("image/jpeg", 0.9),
+"JPEG",
+(PW - w) / 2,
+(PH - h) / 2,
+w,
+h
+);
+
+$("info").textContent =
+"Processing photo " + (n + 1) +
+" of " + files.length + "...";
+
+}
+
+doc.save("images.pdf");
+
+$("info").textContent =
+"Success! Your PDF has been downloaded.";
+
+} catch (err) {
+
+console.error(err);
+
+$("info").textContent =
+"Could not create PDF. Please try smaller images.";
+
+alert("PDF creation failed. Please try again.");
+
+} finally {
+
+button.disabled = false;
+button.textContent = "Create and Download PDF";
+
+}
+
+};
+
+</script>
+
 </body>
 </html>
