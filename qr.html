@@ -1,56 +1,352 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Free QR Code Generator Online | Easy Tools Online</title>
-<meta name="description" content="Create a QR code for any link or text for free and download it as a PNG image. No signup needed.">
+
+<title>Free QR Code Generator Online - Create & Download QR Codes</title>
+
+<meta name="description" content="Create free QR codes online for URLs, text, contact details and WhatsApp links. Choose your QR code size and download a PNG image instantly. No signup required.">
+
+<meta name="robots" content="index, follow">
 <link rel="canonical" href="https://easytoolsonline.github.io/qr.html">
 <link rel="stylesheet" href="style.css">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="Free QR Code Generator Online | Easy Tools Online">
+<meta property="og:description" content="Generate QR codes for links and text for free. Download your QR code as a PNG image.">
+<meta property="og:url" content="https://easytoolsonline.github.io/qr.html">
+
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Free QR Code Generator Online">
+<meta name="twitter:description" content="Create and download QR codes online for free.">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Free QR Code Generator",
+  "url": "https://easytoolsonline.github.io/qr.html",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "description": "A free online QR code generator for URLs and text with downloadable PNG images.",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How do I create a QR code online?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Enter a link or text, choose a size and click Generate QR Code. Your QR code will appear on the page."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I download my QR code?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. After generating your QR code, click Download PNG to save it as an image."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is this QR code generator free?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. This QR code generator is free to use and does not require signup."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I create a QR code for text?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. You can create QR codes for website links, plain text and other text-based information."
+      }
+    }
+  ]
+}
+</script>
+
+<style>
+#txt{
+width:100%;
+box-sizing:border-box;
+margin:12px 0;
+}
+
+#sz{
+width:100%;
+max-width:300px;
+margin:8px auto 14px;
+}
+
+#qr{
+margin:16px auto 0;
+display:inline-block;
+padding:12px;
+background:#fff;
+min-width:30px;
+min-height:30px;
+}
+
+#qr img,#qr canvas{
+max-width:100%;
+height:auto;
+}
+
+#msg{
+margin-top:12px;
+font-weight:600;
+}
+
+.text h2{
+margin-top:25px;
+}
+
+.faq details{
+padding:12px;
+margin:10px 0;
+border:1px solid #ddd;
+border-radius:8px;
+}
+
+.faq summary{
+cursor:pointer;
+font-weight:600;
+}
+</style>
+
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 </head>
+
 <body>
-<header class="site"><div class="wrap bar"><a class="logo" href="index.html">🛠️ Easy Tools Online</a><nav><a href="index.html">Home</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav></div></header>
-<main class="wrap">
-<div class="tool" style="text-align:center">
-<h1>QR Code Generator</h1>
-<p class="hint">Enter any link, phone number or text, then download your QR code.</p>
-<textarea id="txt" rows="3" placeholder="https://example.com"></textarea>
-<label style="text-align:left">Size</label>
-<select id="sz"><option value="256">Small (256 px)</option><option value="384" selected>Medium (384 px)</option><option value="512">Large (512 px)</option></select>
-<button class="btn" id="go">Generate QR code</button>
-<div id="qr" style="margin:16px auto 0;display:inline-block;padding:12px;background:#fff"></div><br>
-<button class="btn alt" id="dl" hidden>Download PNG</button>
-<div class="info" id="msg"></div>
+
+<header class="site">
+<div class="wrap bar">
+<a class="logo" href="index.html">🛠️ Easy Tools Online</a>
+<nav>
+<a href="index.html">Home</a>
+<a href="about.html">About</a>
+<a href="contact.html">Contact</a>
+</nav>
 </div>
+</header>
+
+<main class="wrap">
+
+<div class="tool" style="text-align:center">
+
+<h1>Free QR Code Generator Online</h1>
+
+<p class="hint">
+Create a QR code for any website link or text. Choose your preferred image size and download your QR code as a PNG file.
+</p>
+
+<label for="txt" style="text-align:left">Enter your link or text</label>
+
+<textarea id="txt" rows="4" placeholder="Enter a website URL, WhatsApp link or any text here..."></textarea>
+
+<label for="sz" style="text-align:left">Choose QR Code Size</label>
+
+<select id="sz">
+<option value="256">Small (256 px)</option>
+<option value="384" selected>Medium (384 px)</option>
+<option value="512">Large (512 px)</option>
+</select>
+
+<button class="btn" id="go">Generate QR Code</button>
+
+<div id="qr" style="margin:16px auto 0;display:inline-block;padding:12px;background:#fff"></div>
+<br>
+
+<button class="btn alt" id="dl" hidden>Download PNG</button>
+
+<div class="info" id="msg" role="status" aria-live="polite"></div>
+
+</div>
+
 <section class="text">
-<h2>What is a QR code?</h2>
-<p>A QR code is a small square pattern that a phone camera can scan to open a link or read text. You can use it on business cards, menus, posters or to share a WhatsApp link. This tool creates the QR code right in your browser.</p>
+
+<h2>Free Online QR Code Maker</h2>
+
+<p>
+This free QR Code Generator helps you create QR codes for website addresses, text, contact information and other useful details. Enter your content, choose the image size and generate your QR code instantly.
+</p>
+
+<h2>How to Create a QR Code</h2>
+
+<ol>
+<li>Enter a website link or text in the box.</li>
+<li>Select Small, Medium or Large size.</li>
+<li>Click the Generate QR Code button.</li>
+<li>Scan the QR code with your phone to test it.</li>
+<li>Click Download PNG to save the image.</li>
+</ol>
+
+<h2>Where Can You Use QR Codes?</h2>
+
+<p>
+QR codes are useful for business cards, restaurant menus, product packaging, posters, invitations, websites and social media. You can also create a QR code containing a WhatsApp link to make it easier for people to contact you.
+</p>
+
+<h2>Tips for Scannable QR Codes</h2>
+
+<ul>
+<li>Use a clear and high-resolution QR code.</li>
+<li>Keep enough white space around the code.</li>
+<li>Do not stretch or distort the downloaded image.</li>
+<li>Test the QR code with a phone camera before printing.</li>
+<li>Use a short link when possible for better scanning.</li>
+</ul>
+
+<h2>More Free Online Tools</h2>
+
+<ul>
+<li><a href="compressor.html">Free Image Compressor</a></li>
+<li><a href="bgremover.html">Background Remover</a></li>
+<li><a href="passport.html">Passport Size Photo Maker</a></li>
+<li><a href="pdf.html">JPG to PDF Converter</a></li>
+<li><a href="index.html">Explore All Free Tools</a></li>
+</ul>
+
+<div class="faq">
+
+<h2>Frequently Asked Questions</h2>
+
+<details>
+<summary>Is this QR code generator free?</summary>
+<p>Yes. You can create and download QR codes without paying or creating an account.</p>
+</details>
+
+<details>
+<summary>Can I make a QR code for a website?</summary>
+<p>Yes. Paste your website URL into the text box and click Generate QR Code.</p>
+</details>
+
+<details>
+<summary>Can I download my QR code as PNG?</summary>
+<p>Yes. Click Download PNG after generating your QR code.</p>
+</details>
+
+<details>
+<summary>Can I create a QR code for normal text?</summary>
+<p>Yes. You can enter plain text, website links and other text-based information.</p>
+</details>
+
+<details>
+<summary>Why is my QR code not scanning?</summary>
+<p>Make sure the QR code is clear, has enough white space and has not been stretched. Always test it before printing or sharing.</p>
+</details>
+
+</div>
+
 </section>
+
 <p class="back"><a href="index.html">← All tools</a></p>
+
 </main>
+
 <footer class="site">
-<p><a href="about.html">About</a> · <a href="privacy.html">Privacy Policy</a> · <a href="terms.html">Terms</a> · <a href="contact.html">Contact</a></p>
+<p>
+<a href="about.html">About</a> ·
+<a href="privacy.html">Privacy Policy</a> ·
+<a href="terms.html">Terms</a> ·
+<a href="contact.html">Contact</a>
+</p>
 <p>© 2026 Easy Tools Online. All tools are free.</p>
 </footer>
+
 <script>
-var $=function(i){return document.getElementById(i)};
+var $=function(i){
+return document.getElementById(i);
+};
+
 $("go").onclick=function(){
-var v=$("txt").value.trim(),m=$("msg");
-if(!v){m.textContent="Please enter a link or text first.";return}
-if(typeof QRCode==="undefined"){m.textContent="The QR library did not load. Please refresh the page.";return}
-var q=$("qr");q.innerHTML="";m.textContent="";
+
+var v=$("txt").value.trim();
+var m=$("msg");
+
+if(!v){
+m.textContent="Please enter a link or text first.";
+return;
+}
+
+if(typeof QRCode==="undefined"){
+m.textContent="The QR library did not load. Please refresh the page and try again.";
+return;
+}
+
+var q=$("qr");
+q.innerHTML="";
+m.textContent="Generating your QR code...";
+
 var s=+$("sz").value;
-new QRCode(q,{text:v,width:s,height:s,correctLevel:QRCode.CorrectLevel.M});
+
+try{
+
+new QRCode(q,{
+text:v,
+width:s,
+height:s,
+correctLevel:QRCode.CorrectLevel.M
+});
+
 $("dl").hidden=false;
+m.textContent="Your QR code is ready! Scan it with your phone before sharing.";
+
+}catch(e){
+
+console.error(e);
+m.textContent="Could not generate the QR code. Please try again.";
+
+}
+
 };
+
 $("dl").onclick=function(){
-var cv=document.querySelector("#qr canvas");
-if(!cv)return;
+
+var cv=$("qr").querySelector("canvas");
+var img=$("qr").querySelector("img");
+
 var a=document.createElement("a");
-a.href=cv.toDataURL("image/png");a.download="qrcode.png";
-document.body.appendChild(a);a.click();a.remove();
+
+if(cv){
+
+a.href=cv.toDataURL("image/png");
+
+}else if(img){
+
+a.href=img.src;
+
+}else{
+
+$("msg").textContent="Please generate a QR code first.";
+return;
+
+}
+
+a.download="qrcode.png";
+document.body.appendChild(a);
+a.click();
+a.remove();
+
 };
+
 </script>
+
 </body>
 </html>
