@@ -1,80 +1,365 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Free Online Calculator | Easy Tools Online</title>
-<meta name="description" content="Free online calculator for quick everyday calculations. Works on phone and computer, no signup needed.">
+
+<title>Free Online Calculator - Basic Maths Calculator | Easy Tools Online</title>
+
+<meta name="description" content="Use this free online calculator for addition, subtraction, multiplication, division, percentages and brackets. Works on mobile and desktop with no signup.">
+
+<meta name="robots" content="index, follow">
 <link rel="canonical" href="https://easytoolsonline.github.io/calculator.html">
 <link rel="stylesheet" href="style.css">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="Free Online Calculator | Easy Tools Online">
+<meta property="og:description" content="Calculate addition, subtraction, multiplication, division and percentages online for free.">
+<meta property="og:url" content="https://easytoolsonline.github.io/calculator.html">
+
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Free Online Calculator">
+<meta name="twitter:description" content="A free calculator for everyday maths calculations.">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Free Online Calculator",
+  "url": "https://easytoolsonline.github.io/calculator.html",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "description": "A free online calculator for addition, subtraction, multiplication, division, percentages and brackets.",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Is this online calculator free?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. This online calculator is free to use and does not require registration."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What calculations can this calculator perform?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It supports addition, subtraction, multiplication, division, percentages and brackets."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I use this calculator on my phone?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. The calculator works in modern mobile and desktop browsers."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do I need to install an application?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Open the calculator in your browser and start calculating."
+      }
+    }
+  ]
+}
+</script>
+
 <style>
-.calc{max-width:340px;margin:auto}
-#disp{background:var(--bg);border:1px solid var(--bd);border-radius:10px;padding:14px;text-align:right;font-size:1.6rem;min-height:3.2rem;overflow-x:auto;color:var(--tx)}
-.keys{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}
-.keys button{padding:16px 0;font-size:1.15rem;border:1px solid var(--bd);background:var(--bg);color:var(--tx);border-radius:10px;cursor:pointer}
-.keys .o{color:var(--pri);font-weight:700}
-.keys .e{background:var(--pri);color:var(--pt);grid-column:span 4}
+.calc{
+max-width:340px;
+margin:20px auto;
+}
+
+#disp{
+background:var(--bg);
+border:1px solid var(--bd);
+border-radius:10px;
+padding:14px;
+text-align:right;
+font-size:1.6rem;
+min-height:3.2rem;
+overflow-x:auto;
+overflow-wrap:anywhere;
+color:var(--tx);
+}
+
+.keys{
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:8px;
+margin-top:12px;
+}
+
+.keys button{
+padding:16px 0;
+font-size:1.15rem;
+border:1px solid var(--bd);
+background:var(--bg);
+color:var(--tx);
+border-radius:10px;
+cursor:pointer;
+}
+
+.keys button:active{
+opacity:.7;
+}
+
+.keys .o{
+color:var(--pri);
+font-weight:700;
+}
+
+.keys .e{
+background:var(--pri);
+color:var(--pt);
+grid-column:span 4;
+}
+
+.keys button:focus-visible{
+outline:2px solid var(--pri);
+outline-offset:2px;
+}
+
+.text h2{
+margin-top:25px;
+}
+
+.faq details{
+padding:12px;
+margin:10px 0;
+border:1px solid #ddd;
+border-radius:8px;
+}
+
+.faq summary{
+cursor:pointer;
+font-weight:600;
+}
 </style>
 </head>
+
 <body>
-<header class="site"><div class="wrap bar"><a class="logo" href="index.html">🛠️ Easy Tools Online</a><nav><a href="index.html">Home</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav></div></header>
+
+<header class="site">
+<div class="wrap bar">
+<a class="logo" href="index.html">🛠️ Easy Tools Online</a>
+<nav>
+<a href="index.html">Home</a>
+<a href="about.html">About</a>
+<a href="contact.html">Contact</a>
+</nav>
+</div>
+</header>
+
 <main class="wrap">
+
 <div class="tool">
-<h1>Calculator</h1>
-<p class="hint">A simple calculator for quick everyday maths.</p>
+
+<h1>Free Online Calculator</h1>
+
+<p class="hint">
+Use this simple online calculator for everyday maths. Add, subtract, multiply, divide and calculate percentages instantly.
+</p>
+
 <div class="calc">
-<div id="disp">0</div>
+
+<div id="disp" role="status" aria-live="polite">0</div>
+
 <div class="keys">
+
 <button class="o" onclick="clr()">C</button>
 <button class="o" onclick="back()">⌫</button>
 <button class="o" onclick="press('%')">%</button>
 <button class="o" onclick="press('÷')">÷</button>
+
 <button onclick="press('7')">7</button>
 <button onclick="press('8')">8</button>
 <button onclick="press('9')">9</button>
 <button class="o" onclick="press('×')">×</button>
+
 <button onclick="press('4')">4</button>
 <button onclick="press('5')">5</button>
 <button onclick="press('6')">6</button>
 <button class="o" onclick="press('−')">−</button>
+
 <button onclick="press('1')">1</button>
 <button onclick="press('2')">2</button>
 <button onclick="press('3')">3</button>
 <button class="o" onclick="press('+')">+</button>
+
 <button onclick="press('0')">0</button>
 <button onclick="press('.')">.</button>
 <button onclick="press('(')">(</button>
 <button onclick="press(')')">)</button>
+
 <button class="e" onclick="equals()">=</button>
+
 </div>
 </div>
+
 </div>
+
 <section class="text">
-<h2>About this calculator</h2>
-<p>This free online calculator handles addition, subtraction, multiplication, division, percentages and brackets. It works on any phone or computer and needs no installation. For discounts and marks, try our <a href="percentage.html">Percentage Calculator</a>.</p>
+
+<h2>Free Basic Online Calculator</h2>
+
+<p>
+This free online calculator helps you perform everyday mathematical calculations quickly. It supports addition, subtraction, multiplication, division, percentages and brackets. You can use it on a mobile phone, tablet or computer without installing an application.
+</p>
+
+<h2>How to Use the Calculator</h2>
+
+<ol>
+<li>Click the number buttons to enter your calculation.</li>
+<li>Choose an operation such as addition, subtraction or multiplication.</li>
+<li>Use brackets when you need to group calculations.</li>
+<li>Press the equals button to see your answer.</li>
+<li>Press C to clear the calculation and start again.</li>
+</ol>
+
+<h2>Calculator Functions</h2>
+
+<ul>
+<li>Addition (+)</li>
+<li>Subtraction (−)</li>
+<li>Multiplication (×)</li>
+<li>Division (÷)</li>
+<li>Percentage (%)</li>
+<li>Brackets ( )</li>
+</ul>
+
+<h2>More Free Online Tools</h2>
+
+<ul>
+<li><a href="percentage.html">Percentage Calculator</a></li>
+<li><a href="age.html">Age Calculator</a></li>
+<li><a href="wordcounter.html">Word Counter</a></li>
+<li><a href="password.html">Password Generator</a></li>
+<li><a href="index.html">Explore All Free Tools</a></li>
+</ul>
+
+<div class="faq">
+
+<h2>Frequently Asked Questions</h2>
+
+<details>
+<summary>Is this calculator free?</summary>
+<p>Yes. You can use this calculator for free without registration.</p>
+</details>
+
+<details>
+<summary>Can I calculate percentages?</summary>
+<p>Yes. Use the percentage button to perform percentage calculations.</p>
+</details>
+
+<details>
+<summary>Does this calculator work on mobile?</summary>
+<p>Yes. It works in modern mobile, tablet and desktop browsers.</p>
+</details>
+
+<details>
+<summary>Do I need to install anything?</summary>
+<p>No. Simply open this page in your browser and start calculating.</p>
+</details>
+
+</div>
+
 </section>
+
 <p class="back"><a href="index.html">← All tools</a></p>
+
 </main>
+
 <footer class="site">
-<p><a href="about.html">About</a> · <a href="privacy.html">Privacy Policy</a> · <a href="terms.html">Terms</a> · <a href="contact.html">Contact</a></p>
+<p>
+<a href="about.html">About</a> ·
+<a href="privacy.html">Privacy Policy</a> ·
+<a href="terms.html">Terms</a> ·
+<a href="contact.html">Contact</a>
+</p>
 <p>© 2026 Easy Tools Online. All tools are free.</p>
 </footer>
+
 <script>
 var expr="";
-function show(t){document.getElementById("disp").textContent=t}
-function press(k){expr+=k;show(expr)}
-function clr(){expr="";show("0")}
-function back(){expr=expr.slice(0,-1);show(expr||"0")}
+var display=document.getElementById("disp");
+
+function show(t){
+display.textContent=t;
+}
+
+function press(k){
+
+if(expr.length>=100){
+show("Limit reached");
+return;
+}
+
+expr+=k;
+show(expr);
+
+}
+
+function clr(){
+expr="";
+show("0");
+}
+
+function back(){
+expr=expr.slice(0,-1);
+show(expr||"0");
+}
+
 function equals(){
+
 try{
-var s=expr.replace(/÷/g,"/").replace(/×/g,"*").replace(/−/g,"-").replace(/%/g,"/100");
-if(!s||/[^0-9+\-*\/.() ]/.test(s))throw 0;
+
+var s=expr
+.replace(/÷/g,"/")
+.replace(/×/g,"*")
+.replace(/−/g,"-")
+.replace(/%/g,"/100");
+
+if(!s||/[^0-9+\-*\/.() ]/.test(s)){
+throw new Error("Invalid");
+}
+
 var v=Function('"use strict";return ('+s+')')();
-if(!isFinite(v))throw 0;
+
+if(!isFinite(v)){
+throw new Error("Invalid");
+}
+
 expr=String(+v.toFixed(10));
 show(expr);
-}catch(e){expr="";show("Error")}
+
+}catch(e){
+
+expr="";
+show("Error");
+
 }
+
+}
+
 </script>
+
 </body>
 </html>
