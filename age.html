@@ -1,49 +1,295 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Age Calculator Online – Calculate Exact Age | Easy Tools Online</title>
-<meta name="description" content="Free age calculator. Enter your date of birth and see your exact age in years, months and days, plus days left until your next birthday.">
+
+<title>Free Age Calculator Online – Calculate Exact Age | Easy Tools Online</title>
+<meta name="description" content="Calculate your exact age online for free in years, months and days. Find total days lived and days remaining until your next birthday with this easy age calculator.">
+<meta name="keywords" content="age calculator, online age calculator, calculate exact age, date of birth calculator, birthday calculator">
+<meta name="robots" content="index, follow">
+
 <link rel="canonical" href="https://easytoolsonline.github.io/age.html">
 <link rel="stylesheet" href="style.css">
+
+<meta property="og:title" content="Free Online Age Calculator">
+<meta property="og:description" content="Find your exact age in years, months and days, plus days until your next birthday.">
+<meta property="og:url" content="https://easytoolsonline.github.io/age.html">
+<meta property="og:type" content="website">
+
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Free Online Age Calculator">
+<meta name="twitter:description" content="Calculate your exact age online in seconds.">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Age Calculator",
+  "url": "https://easytoolsonline.github.io/age.html",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "description": "A free online age calculator that calculates age in years, months, days and total days lived."
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How can I calculate my exact age?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Select your date of birth and click Calculate Age. The tool calculates your age in years, months and days."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I find how many days I have lived?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. The age calculator also displays the total number of days lived."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I check the days remaining until my next birthday?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. The calculator shows the number of days remaining until your next birthday."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is this age calculator free?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. This online age calculator is free to use and does not require registration."
+      }
+    }
+  ]
+}
+</script>
+
+<style>
+.tool input[type="date"] {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 12px;
+  border: 1px solid var(--bd, #ccc);
+  border-radius: 8px;
+  background: var(--bg, #fff);
+  color: var(--tx, #222);
+  font: inherit;
+  margin-top: 8px;
+}
+.tool .btn {
+  margin-top: 15px;
+  cursor: pointer;
+}
+.tool .info {
+  margin-top: 15px;
+  padding: 14px;
+  border-radius: 8px;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+.text {
+  line-height: 1.7;
+}
+</style>
 </head>
+
 <body>
-<header class="site"><div class="wrap bar"><a class="logo" href="index.html">🛠️ Easy Tools Online</a><nav><a href="index.html">Home</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav></div></header>
+
+<header class="site">
+  <div class="wrap bar">
+    <a class="logo" href="index.html">🛠️ Easy Tools Online</a>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </div>
+</header>
+
 <main class="wrap">
+
 <div class="tool">
-<h1>Age Calculator</h1>
-<p class="hint">Choose your date of birth to see your exact age in years, months and days.</p>
-<label>Date of birth</label>
-<input type="date" id="dob" style="width:100%;padding:10px;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--tx);font:inherit">
-<button class="btn" id="go">Calculate age</button>
-<div class="info" id="out"></div>
+
+  <h1>Free Online Age Calculator</h1>
+
+  <p class="hint">
+    Calculate your exact age in years, months and days.
+    You can also find your total days lived and how many days
+    are left until your next birthday.
+  </p>
+
+  <label for="dob"><strong>Enter your date of birth</strong></label>
+
+  <input type="date" id="dob">
+
+  <button class="btn" id="go" type="button">Calculate Age</button>
+
+  <div class="info" id="out" aria-live="polite"></div>
+
 </div>
+
 <section class="text">
-<h2>How does the age calculator work?</h2>
-<p>This tool compares your date of birth with today's date and shows how many years, months and days old you are. It also tells you how many days are left until your next birthday. It is handy for forms, job applications and school admissions.</p>
+
+  <h2>How to Use the Age Calculator</h2>
+
+  <p>
+    This free online age calculator helps you find your exact age.
+    Simply select your date of birth from the date field and click
+    the Calculate Age button. Your age will appear in years,
+    months and days.
+  </p>
+
+  <h2>What Does This Age Calculator Show?</h2>
+
+  <ul>
+    <li>Your age in completed years.</li>
+    <li>Your remaining months and days.</li>
+    <li>Total number of days lived.</li>
+    <li>Days remaining until your next birthday.</li>
+  </ul>
+
+  <h2>Why Calculate Your Exact Age?</h2>
+
+  <p>
+    Knowing your exact age can be useful for school admissions,
+    job applications, official forms, personal records and birthday
+    planning. This calculator makes the process quick and simple.
+  </p>
+
+  <h2>How Is Age Calculated?</h2>
+
+  <p>
+    Your date of birth is compared with the current date.
+    The calculator determines the completed years, months and
+    remaining days between the two dates. It also calculates
+    the total days lived and the time until your next birthday.
+  </p>
+
+  <h2>Frequently Asked Questions</h2>
+
+  <h3>Is this age calculator free?</h3>
+  <p>
+    Yes. You can use this age calculator for free without
+    registration or installing any software.
+  </p>
+
+  <h3>Can I calculate my age in days?</h3>
+  <p>
+    Yes. The result includes the total number of days lived.
+  </p>
+
+  <h3>Can I use this tool on my mobile phone?</h3>
+  <p>
+    Yes. It works in modern mobile and desktop browsers.
+  </p>
+
+  <h3>What happens if I enter a future date?</h3>
+  <p>
+    The calculator will show an error message because the date
+    of birth must not be later than today's date.
+  </p>
+
+  <h2>Explore More Free Online Tools</h2>
+
+  <ul>
+    <li><a href="index.html">All Free Online Tools</a></li>
+    <li><a href="calculator.html">Online Calculator</a></li>
+    <li><a href="percentage.html">Percentage Calculator</a></li>
+    <li><a href="wordcounter.html">Word Counter</a></li>
+    <li><a href="compressor.html">Image Compressor</a></li>
+    <li><a href="passport.html">Passport Size Photo Maker</a></li>
+  </ul>
+
 </section>
-<p class="back"><a href="index.html">← All tools</a></p>
+
+<p class="back"><a href="index.html">← All Tools</a></p>
+
 </main>
+
 <footer class="site">
-<p><a href="about.html">About</a> · <a href="privacy.html">Privacy Policy</a> · <a href="terms.html">Terms</a> · <a href="contact.html">Contact</a></p>
-<p>© 2026 Easy Tools Online. All tools are free.</p>
+  <p>
+    <a href="about.html">About</a> ·
+    <a href="privacy.html">Privacy Policy</a> ·
+    <a href="terms.html">Terms</a> ·
+    <a href="contact.html">Contact</a>
+  </p>
+  <p>© 2026 Easy Tools Online. All tools are free.</p>
 </footer>
+
 <script>
-document.getElementById("go").onclick=function(){
-var v=document.getElementById("dob").value,o=document.getElementById("out");
-if(!v){o.textContent="Please choose your date of birth first.";return}
-var p=v.split("-"),b=new Date(+p[0],+p[1]-1,+p[2]),n=new Date(),t=new Date(n.getFullYear(),n.getMonth(),n.getDate());
-if(b>t){o.textContent="Date of birth must be before today.";return}
-var y=t.getFullYear()-b.getFullYear(),m=t.getMonth()-b.getMonth(),d=t.getDate()-b.getDate();
-if(d<0){m--;d+=new Date(t.getFullYear(),t.getMonth(),0).getDate()}
-if(m<0){y--;m+=12}
-var days=Math.round((t-b)/86400000);
-var nb=new Date(t.getFullYear(),b.getMonth(),b.getDate());
-if(nb<t)nb.setFullYear(t.getFullYear()+1);
-var left=Math.round((nb-t)/86400000);
-o.innerHTML="Your age: "+y+" years, "+m+" months, "+d+" days<br>Total days lived: "+days.toLocaleString()+"<br>Days until next birthday: "+left;
+document.getElementById("go").onclick = function() {
+
+  var v = document.getElementById("dob").value;
+  var o = document.getElementById("out");
+
+  if (!v) {
+    o.textContent = "Please choose your date of birth first.";
+    return;
+  }
+
+  var p = v.split("-");
+  var b = new Date(+p[0], +p[1] - 1, +p[2]);
+  var n = new Date();
+  var t = new Date(n.getFullYear(), n.getMonth(), n.getDate());
+
+  if (b > t) {
+    o.textContent = "Date of birth must be before today.";
+    return;
+  }
+
+  var y = t.getFullYear() - b.getFullYear();
+  var m = t.getMonth() - b.getMonth();
+  var d = t.getDate() - b.getDate();
+
+  if (d < 0) {
+    m--;
+    d += new Date(t.getFullYear(), t.getMonth(), 0).getDate();
+  }
+
+  if (m < 0) {
+    y--;
+    m += 12;
+  }
+
+  var days = Math.round((t - b) / 86400000);
+
+  var nb = new Date(
+    t.getFullYear(),
+    b.getMonth(),
+    b.getDate()
+  );
+
+  if (nb < t) {
+    nb.setFullYear(t.getFullYear() + 1);
+  }
+
+  var left = Math.round((nb - t) / 86400000);
+
+  o.innerHTML =
+    "<strong>Your exact age:</strong> " +
+    y + " years, " + m + " months, " + d + " days" +
+    "<br><strong>Total days lived:</strong> " +
+    days.toLocaleString() +
+    "<br><strong>Days until next birthday:</strong> " +
+    left;
 };
 </script>
+
 </body>
 </html>
