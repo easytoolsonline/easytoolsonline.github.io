@@ -1,43 +1,22 @@
+<!--
+=====================================================================
+ WORD COUNTER PAGE UPDATE  (wordcounter.html)
+ 3 hissay hain. Har hissay ke upar likha hai ke kahan paste karna hai.
+ Purana <title> aur <meta name="description"> pehle hata dein.
+=====================================================================
+-->
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
 
-<title>Free Word Counter Online – Character Counter | Easy Tools Online</title>
-<meta name="description" content="Count words, characters, sentences and paragraphs instantly with this free online word counter. Check reading time for English and Urdu text.">
-<meta name="keywords" content="word counter, character counter, online word counter, sentence counter, paragraph counter, Urdu word counter, reading time calculator">
-<meta name="robots" content="index, follow">
+<!-- ============ HISSA 1: <head> ke ANDAR paste karein ============ -->
 
+<title>Word Counter Online – Count Words and Characters Free</title>
+<meta name="description" content="Free word counter. Paste your text to count words, characters and sentences instantly. Useful for essays, posts and assignments.">
 <link rel="canonical" href="https://easytoolsonline.github.io/wordcounter.html">
-<link rel="stylesheet" href="style.css">
 
-<meta property="og:title" content="Free Online Word and Character Counter">
-<meta property="og:description" content="Count words, characters, sentences and paragraphs. Works with English and Urdu text.">
-<meta property="og:url" content="https://easytoolsonline.github.io/wordcounter.html">
 <meta property="og:type" content="website">
-
-<meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Free Word Counter Online">
-<meta name="twitter:description" content="Count words, characters and reading time instantly.">
-
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "WebApplication",
-  "name": "Word Counter",
-  "url": "https://easytoolsonline.github.io/wordcounter.html",
-  "applicationCategory": "UtilitiesApplication",
-  "operatingSystem": "Any",
-  "offers": {
-    "@type": "Offer",
-    "price": "0",
-    "priceCurrency": "USD"
-  },
-  "description": "A free online word counter and character counter for English and Urdu text."
-}
-</script>
+<meta property="og:title" content="Word Counter Online – Count Words and Characters Free">
+<meta property="og:description" content="Count words, characters and sentences in your text instantly.">
+<meta property="og:url" content="https://easytoolsonline.github.io/wordcounter.html">
 
 <script type="application/ld+json">
 {
@@ -46,248 +25,108 @@
   "mainEntity": [
     {
       "@type": "Question",
-      "name": "What does a word counter do?",
+      "name": "How do I count words in my text online?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "A word counter counts the words, characters, sentences and paragraphs in your text."
+        "text": "Paste or type your text into the box. The word and character count updates for you. It is free and needs no signup."
       }
     },
     {
       "@type": "Question",
-      "name": "Can I count Urdu words with this tool?",
+      "name": "Does the counter include spaces in the character count?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes. You can paste or type Urdu text and the tool will calculate its word and character counts."
+        "text": "Character counts usually include spaces. Check the tool's labels to see if it also shows a count without spaces."
       }
     },
     {
       "@type": "Question",
-      "name": "How is reading time calculated?",
+      "name": "How many words are in a page?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Reading time is estimated using an average reading speed of 200 words per minute."
+        "text": "It depends on font size and spacing, but a single-spaced page is often around 400 to 500 words and a double-spaced page around 250 to 300 words."
       }
     },
     {
       "@type": "Question",
-      "name": "Is this word counter free?",
+      "name": "Can I use it for essays and social media posts?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes. This online word counter is free to use without registration."
+        "text": "Yes. It helps you stay within the word or character limit of an essay, assignment, bio or post."
       }
     }
   ]
 }
 </script>
 
+
+<!-- ============ HISSA 2: <body> mein, tool ke NEECHAY paste karein ============ -->
+
 <style>
-.tool textarea {
-  box-sizing: border-box;
-  width: 100%;
-  min-height: 190px;
-  padding: 13px;
-  border: 1px solid var(--bd, #ccc);
-  border-radius: 8px;
-  background: var(--bg, #fff);
-  color: var(--tx, #222);
-  font: inherit;
-  resize: vertical;
-  line-height: 1.6;
-}
-.tool .info {
-  margin-top: 15px;
-  padding: 14px;
-  border-radius: 8px;
-  line-height: 1.9;
-  overflow-wrap: anywhere;
-}
-.text {
-  line-height: 1.7;
-}
+  .wc-info { max-width: 820px; margin: 32px auto; padding: 0 16px; line-height: 1.7; }
+  .wc-info h2 { margin: 28px 0 12px; }
+  .wc-info details { border: 1px solid #ccc; border-radius: 8px; padding: 10px 14px; margin: 8px 0; }
+  .wc-info summary { cursor: pointer; font-weight: 600; }
+  @media (prefers-color-scheme: dark) {
+    .wc-info details { border-color: #444; }
+  }
 </style>
-</head>
 
-<body>
+<section class="wc-info">
 
-<header class="site">
-  <div class="wrap bar">
-    <a class="logo" href="index.html">🛠️ Easy Tools Online</a>
-    <nav>
-      <a href="index.html">Home</a>
-      <a href="about.html">About</a>
-      <a href="contact.html">Contact</a>
-    </nav>
-  </div>
-</header>
+  <h2>How to Count Words Online</h2>
+  <ol>
+    <li>Paste or type your text into the box.</li>
+    <li>See the word and character count right away.</li>
+    <li>Edit your text until it fits the limit you need.</li>
+  </ol>
 
-<main class="wrap">
-
-<div class="tool">
-
-  <h1>Free Online Word Counter</h1>
-
-  <p class="hint">
-    Count words, characters, sentences and paragraphs instantly.
-    Paste or type English or Urdu text below and see the results
-    automatically. No registration required.
-  </p>
-
-  <label for="t"><strong>Enter or paste your text:</strong></label>
-
-  <textarea
-    id="t"
-    rows="9"
-    placeholder="Type or paste your text here..."
-    aria-label="Enter text to count words and characters"
-  ></textarea>
-
-  <div class="info" id="out" aria-live="polite"></div>
-
-  <button class="btn alt" id="clr" type="button">Clear Text</button>
-
-</div>
-
-<section class="text">
-
-  <h2>What Is a Word Counter?</h2>
-
-  <p>
-    A word counter is an online tool that calculates the number
-    of words in a piece of text. It can also count characters,
-    sentences and paragraphs. This free word counter updates
-    the results as you type or paste your text.
-  </p>
-
-  <h2>Features of This Word Counter</h2>
-
+  <h2>Who Is It For?</h2>
   <ul>
-    <li>Instant word counting.</li>
-    <li>Character count with spaces.</li>
-    <li>Character count without spaces.</li>
-    <li>Sentence counting.</li>
-    <li>Paragraph counting.</li>
-    <li>Estimated reading time.</li>
-    <li>Support for English and Urdu text.</li>
+    <li>Students writing essays and assignments with a word limit</li>
+    <li>Writers and bloggers checking article length</li>
+    <li>Social media users who need to stay within a character limit</li>
+    <li>Anyone filling forms that ask for a short description</li>
   </ul>
 
-  <h2>Who Can Use This Tool?</h2>
+  <h2>Tips for Hitting Your Word Limit</h2>
+  <ul>
+    <li>Cut repeated words and long phrases to shorten a text.</li>
+    <li>Add examples or details to make a short text longer.</li>
+    <li>Check the count again after every big edit.</li>
+  </ul>
 
-  <p>
-    Students can use it for essays, assignments and school work.
-    Writers can check article length, bloggers can review their
-    content, and social media users can count the length of their
-    posts and captions.
-  </p>
-
-  <h2>How Is Reading Time Calculated?</h2>
-
-  <p>
-    This tool estimates reading time using an average reading
-    speed of approximately 200 words per minute. Actual reading
-    time can vary depending on the reader, language and difficulty
-    of the text.
-  </p>
+  <p>Working with numbers instead? Try the <a href="calculator.html">Online Calculator</a>.</p>
 
   <h2>Frequently Asked Questions</h2>
 
-  <h3>Is this word counter free?</h3>
-  <p>
-    Yes. You can use this tool for free without creating an account.
-  </p>
+  <details>
+    <summary>How do I count words in my text online?</summary>
+    <p>Paste or type your text into the box. The word and character count updates for you. It is free and needs no signup.</p>
+  </details>
 
-  <h3>Can I count Urdu words?</h3>
-  <p>
-    Yes. You can type or paste Urdu text and the tool will count
-    its words, characters, sentences and paragraphs.
-  </p>
+  <details>
+    <summary>Does the counter include spaces in the character count?</summary>
+    <p>Character counts usually include spaces. Check the tool's labels to see if it also shows a count without spaces.</p>
+  </details>
 
-  <h3>What is the difference between words and characters?</h3>
-  <p>
-    Words are individual text units separated by spaces.
-    Characters include letters, numbers, punctuation and spaces.
-  </p>
+  <details>
+    <summary>How many words are in a page?</summary>
+    <p>It depends on font size and spacing, but a single-spaced page is often around 400 to 500 words and a double-spaced page around 250 to 300 words.</p>
+  </details>
 
-  <h3>Does character count include spaces?</h3>
-  <p>
-    The tool displays two character counts: one including spaces
-    and another excluding whitespace.
-  </p>
-
-  <h2>Explore More Free Online Tools</h2>
-
-  <ul>
-    <li><a href="index.html">All Free Online Tools</a></li>
-    <li><a href="percentage.html">Percentage Calculator</a></li>
-    <li><a href="age.html">Age Calculator</a></li>
-    <li><a href="calculator.html">Online Calculator</a></li>
-    <li><a href="compressor.html">Image Compressor</a></li>
-    <li><a href="pdf.html">JPG to PDF Converter</a></li>
-  </ul>
+  <details>
+    <summary>Can I use it for essays and social media posts?</summary>
+    <p>Yes. It helps you stay within the word or character limit of an essay, assignment, bio or post.</p>
+  </details>
 
 </section>
 
-<p class="back"><a href="index.html">← All Tools</a></p>
 
-</main>
-
-<footer class="site">
-  <p>
-    <a href="about.html">About</a> ·
-    <a href="privacy.html">Privacy Policy</a> ·
-    <a href="terms.html">Terms</a> ·
-    <a href="contact.html">Contact</a>
-  </p>
-  <p>© 2026 Easy Tools Online. All tools are free.</p>
-</footer>
-
-<script>
-var t = document.getElementById("t");
-var o = document.getElementById("out");
-
-function run() {
-
-  var s = t.value;
-
-  var w = s.trim()
-    ? s.trim().split(/\s+/).length
-    : 0;
-
-  var sn = s.trim()
-    ? (s.match(/[^.!?۔؟]+[.!?۔؟]*/g) || [])
-        .filter(function(x) {
-          return x.trim();
-        }).length
-    : 0;
-
-  var pg = s.trim()
-    ? s.split(/\n\s*\n/)
-        .filter(function(x) {
-          return x.trim();
-        }).length
-    : 0;
-
-  var mins = Math.max(w ? 1 : 0, Math.ceil(w / 200));
-
-  o.innerHTML =
-    "<strong>Words:</strong> " + w +
-    "<br><strong>Characters:</strong> " + s.length +
-    "<br><strong>Characters (no spaces):</strong> " +
-    s.replace(/\s/g, "").length +
-    "<br><strong>Sentences:</strong> " + sn +
-    "<br><strong>Paragraphs:</strong> " + pg +
-    "<br><strong>Reading time:</strong> about " + mins + " min";
-}
-
-t.addEventListener("input", run);
-
-document.getElementById("clr").onclick = function() {
-  t.value = "";
-  run();
-  t.focus();
-};
-
-run();
-</script>
-
-</body>
-</html>
+<!-- ============ HISSA 3: sitemap.xml mein is page ki entry ============ -->
+<!--
+<url>
+  <loc>https://easytoolsonline.github.io/wordcounter.html</loc>
+  <lastmod>2026-12-21</lastmod>
+</url>
+-->
