@@ -1,0 +1,142 @@
+<!--
+=====================================================================
+ PASSPORT PAGE UPDATE  (passport.html / passport-size-photo-at-home.html)
+ 3 hissay hain. Har hissay ke upar likha hai ke kahan paste karna hai.
+ Apne page ka purana <title> aur <meta name="description"> hata dein,
+ taake do dafa na ho.
+=====================================================================
+-->
+
+
+<!-- ============ HISSA 1: <head> ke ANDAR paste karein ============ -->
+
+<title>Passport Size Photo Maker Online Free – Size in cm, mm &amp; Pixels</title>
+<meta name="description" content="Make passport size photos online for free. Check passport photo size in cm, mm and pixels for Pakistan, India, USA, UK, Canada and more. No signup needed.">
+<link rel="canonical" href="https://easytoolsonline.github.io/passport.html">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="Passport Size Photo Maker Online Free – Size in cm, mm &amp; Pixels">
+<meta property="og:description" content="Free online passport photo maker with country-wise size chart in cm, mm and pixels.">
+<meta property="og:url" content="https://easytoolsonline.github.io/passport.html">
+
+<!-- Google ko FAQ samjhane ke liye -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is the passport size photo size in cm?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It depends on the country. Many countries, including the UK, EU and Australia, use 3.5 x 4.5 cm (35 x 45 mm). The USA and India commonly use 2 x 2 inch (5.08 x 5.08 cm). Always check your country's official passport office before printing."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How many pixels is a 35 x 45 mm passport photo?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "At 300 DPI, a 35 x 45 mm photo is about 413 x 531 pixels."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I make a passport size photo online for free?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Upload your photo to this tool, choose the size, crop it and download it. No signup is needed."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What background should a passport photo have?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Most countries ask for a plain white or light background, but this varies. Check your country's official rules."
+      }
+    }
+  ]
+}
+</script>
+
+
+<!-- ============ HISSA 2: <body> mein, tool ke NEECHAY paste karein ============ -->
+
+<style>
+  .pp-info { max-width: 820px; margin: 32px auto; padding: 0 16px; line-height: 1.7; }
+  .pp-info h2 { margin: 28px 0 12px; }
+  .pp-info .pp-wrap { overflow-x: auto; }
+  .pp-info table { width: 100%; border-collapse: collapse; min-width: 480px; }
+  .pp-info th, .pp-info td { border: 1px solid #ccc; padding: 8px 10px; text-align: left; }
+  .pp-info th { background: #f3f4f6; color: #111; }
+  .pp-info details { border: 1px solid #ccc; border-radius: 8px; padding: 10px 14px; margin: 8px 0; }
+  .pp-info summary { cursor: pointer; font-weight: 600; }
+  @media (prefers-color-scheme: dark) {
+    .pp-info th, .pp-info td, .pp-info details { border-color: #444; }
+    .pp-info th { background: #222; color: #eee; }
+  }
+</style>
+
+<section class="pp-info">
+
+  <h2>Passport Size Photo Size in cm, mm and Pixels</h2>
+  <p>Use this chart to pick the right size before you make your photo. Pixel sizes are for 300 DPI printing.</p>
+
+  <div class="pp-wrap">
+    <table>
+      <thead>
+        <tr><th>Country</th><th>Size (cm)</th><th>Size (mm)</th><th>Pixels (300 DPI)</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Pakistan</td><td>3.5 × 4.5</td><td>35 × 45</td><td>413 × 531</td></tr>
+        <tr><td>UK / EU (Schengen) / Australia</td><td>3.5 × 4.5</td><td>35 × 45</td><td>413 × 531</td></tr>
+        <tr><td>USA / India</td><td>5.08 × 5.08 (2 × 2 in)</td><td>51 × 51</td><td>600 × 600</td></tr>
+        <tr><td>Canada</td><td>5 × 7</td><td>50 × 70</td><td>591 × 827</td></tr>
+        <tr><td>China</td><td>3.3 × 4.8</td><td>33 × 48</td><td>390 × 567</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p><small>Rules can change. Please confirm the size with your country's official passport office before printing.</small></p>
+
+  <h2>How to Make a Passport Size Photo Online for Free</h2>
+  <ol>
+    <li>Upload a clear, front-facing photo with good light.</li>
+    <li>Choose the passport size you need.</li>
+    <li>Adjust the crop so your face is centred.</li>
+    <li>Download the photo, or the print sheet with several copies.</li>
+  </ol>
+
+  <h2>Frequently Asked Questions</h2>
+
+  <details>
+    <summary>What is the passport size photo size in cm?</summary>
+    <p>It depends on the country. Many countries use 3.5 × 4.5 cm (35 × 45 mm). The USA and India commonly use 2 × 2 inch (5.08 × 5.08 cm). Check the official rules of your country.</p>
+  </details>
+
+  <details>
+    <summary>How many pixels is a 35 × 45 mm passport photo?</summary>
+    <p>At 300 DPI it is about 413 × 531 pixels.</p>
+  </details>
+
+  <details>
+    <summary>Can I make a passport size photo online for free?</summary>
+    <p>Yes. Upload your photo, choose the size, crop and download. No signup is needed.</p>
+  </details>
+
+  <details>
+    <summary>What background should a passport photo have?</summary>
+    <p>Most countries ask for a plain white or light background, but this varies. Check your country's official rules.</p>
+  </details>
+
+</section>
+
+
+<!-- ============ HISSA 3: sitemap.xml mein is page ki entry ============ -->
+<!--
+<url>
+  <loc>https://easytoolsonline.github.io/passport.html</loc>
+  <lastmod>2026-12-21</lastmod>
+</url>
+-->
