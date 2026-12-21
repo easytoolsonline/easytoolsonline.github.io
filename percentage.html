@@ -1,43 +1,23 @@
+<!--
+=====================================================================
+ PERCENTAGE CALCULATOR PAGE UPDATE  (percentage.html)
+ Agar aap ki file ka naam alag hai to neeche canonical, og:url aur
+ sitemap mein woh naam likh dein.
+ Purana <title> aur <meta name="description"> pehle hata dein.
+=====================================================================
+-->
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
 
-<title>Percentage Calculator Online Free – Easy Tools Online</title>
-<meta name="description" content="Use this free online percentage calculator to find a percentage of a number, calculate what percent one number is of another, and find percentage increase or decrease.">
-<meta name="keywords" content="percentage calculator, online percentage calculator, percentage increase calculator, percentage decrease calculator, calculate percentage">
-<meta name="robots" content="index, follow">
+<!-- ============ HISSA 1: <head> ke ANDAR paste karein ============ -->
 
+<title>Percentage Calculator – Percent Of, Increase &amp; Decrease</title>
+<meta name="description" content="Free percentage calculator. Find the percent of a number, percentage increase or decrease, and the difference between two numbers.">
 <link rel="canonical" href="https://easytoolsonline.github.io/percentage.html">
-<link rel="stylesheet" href="style.css">
 
-<meta property="og:title" content="Free Online Percentage Calculator">
-<meta property="og:description" content="Calculate percentages, percentage increases and decreases instantly with this free online tool.">
-<meta property="og:url" content="https://easytoolsonline.github.io/percentage.html">
 <meta property="og:type" content="website">
-
-<meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Free Online Percentage Calculator">
-<meta name="twitter:description" content="Find percentages and percentage changes quickly with this free calculator.">
-
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "WebApplication",
-  "name": "Percentage Calculator",
-  "url": "https://easytoolsonline.github.io/percentage.html",
-  "applicationCategory": "UtilitiesApplication",
-  "operatingSystem": "Any",
-  "offers": {
-    "@type": "Offer",
-    "price": "0",
-    "priceCurrency": "USD"
-  },
-  "description": "A free online percentage calculator for percentage calculations and percentage changes."
-}
-</script>
+<meta property="og:title" content="Percentage Calculator – Percent Of, Increase &amp; Decrease">
+<meta property="og:description" content="Calculate percentages, increases and decreases quickly and for free.">
+<meta property="og:url" content="https://easytoolsonline.github.io/percentage.html">
 
 <script type="application/ld+json">
 {
@@ -49,253 +29,114 @@
       "name": "How do I calculate a percentage of a number?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Divide the percentage by 100 and multiply it by the number. For example, 20% of 200 is 40."
+        "text": "Multiply the number by the percentage and divide by 100. For example, 20% of 500 is 500 x 20 / 100 = 100."
       }
     },
     {
       "@type": "Question",
-      "name": "How do I calculate what percentage one number is of another?",
+      "name": "How do I calculate percentage increase?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Divide the first number by the second number and multiply the result by 100."
+        "text": "Subtract the old value from the new value, divide by the old value, then multiply by 100. For example, going from 200 to 250 is (250 - 200) / 200 x 100 = 25% increase."
       }
     },
     {
       "@type": "Question",
-      "name": "How do I calculate percentage increase or decrease?",
+      "name": "How do I calculate percentage decrease?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Subtract the old value from the new value, divide by the old value, and multiply by 100."
+        "text": "Subtract the new value from the old value, divide by the old value, then multiply by 100. For example, going from 200 to 150 is (200 - 150) / 200 x 100 = 25% decrease."
       }
     },
     {
       "@type": "Question",
-      "name": "Is this percentage calculator free?",
+      "name": "How do I find what percent one number is of another?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes. This online percentage calculator is free to use."
+        "text": "Divide the first number by the second number and multiply by 100. For example, 30 out of 120 is 30 / 120 x 100 = 25%."
       }
     }
   ]
 }
 </script>
 
+
+<!-- ============ HISSA 2: <body> mein, tool ke NEECHAY paste karein ============ -->
+
 <style>
-.tool input {
-  box-sizing: border-box;
-  width: 100%;
-  max-width: 420px;
-  padding: 12px;
-  margin-top: 5px;
-  border: 1px solid #ccc;
-  border-radius: 7px;
-  font-size: 16px;
-}
-.tool .info {
-  margin-top: 12px;
-  padding: 12px;
-  background: #f0f7ff;
-  border-radius: 7px;
-  font-weight: bold;
-  color: #174b80;
-  min-height: 20px;
-  overflow-wrap: anywhere;
-}
-.text {
-  line-height: 1.7;
-}
-.text h2 {
-  margin-top: 25px;
-}
+  .pc-info { max-width: 820px; margin: 32px auto; padding: 0 16px; line-height: 1.7; }
+  .pc-info h2 { margin: 28px 0 12px; }
+  .pc-info details { border: 1px solid #ccc; border-radius: 8px; padding: 10px 14px; margin: 8px 0; }
+  .pc-info summary { cursor: pointer; font-weight: 600; }
+  @media (prefers-color-scheme: dark) {
+    .pc-info details { border-color: #444; }
+  }
 </style>
-</head>
 
-<body>
-
-<header class="site">
-  <div class="wrap bar">
-    <a class="logo" href="index.html">🛠️ Easy Tools Online</a>
-    <nav>
-      <a href="index.html">Home</a>
-      <a href="about.html">About</a>
-      <a href="contact.html">Contact</a>
-    </nav>
-  </div>
-</header>
-
-<main class="wrap">
-
-<div class="tool">
-  <h1>Free Online Percentage Calculator</h1>
-
-  <p class="hint">
-    Calculate percentages quickly and easily. Find a percentage of a number,
-    check what percentage one number is of another, or calculate percentage
-    increase and decrease. This tool is free and works on mobile and desktop.
-  </p>
-
-  <h2 style="font-size:1.05rem">1. What is X% of a number?</h2>
-
-  <input type="number" id="a1" placeholder="Enter percentage (X)" step="any">
-  <br><br>
-  <input type="number" id="b1" placeholder="Enter number (Y)" step="any">
-
-  <div class="info" id="r1" aria-live="polite"></div>
-
-  <h2 style="font-size:1.05rem;margin-top:22px">
-    2. What percent is one number of another?
-  </h2>
-
-  <input type="number" id="a2" placeholder="Enter first number" step="any">
-  <br><br>
-  <input type="number" id="b2" placeholder="Enter second number" step="any">
-
-  <div class="info" id="r2" aria-live="polite"></div>
-
-  <h2 style="font-size:1.05rem;margin-top:22px">
-    3. Percentage increase or decrease
-  </h2>
-
-  <input type="number" id="a3" placeholder="Enter old value" step="any">
-  <br><br>
-  <input type="number" id="b3" placeholder="Enter new value" step="any">
-
-  <div class="info" id="r3" aria-live="polite"></div>
-</div>
-
-<section class="text">
+<section class="pc-info">
 
   <h2>How to Use the Percentage Calculator</h2>
+  <ol>
+    <li>Choose what you want to find: percent of a number, increase, decrease or what percent one number is of another.</li>
+    <li>Enter your numbers in the boxes.</li>
+    <li>See the answer instantly.</li>
+  </ol>
 
-  <p>
-    This free percentage calculator helps you solve three common percentage
-    problems. Enter your numbers in the relevant fields and the result will
-    appear automatically. No registration or software installation is needed.
-  </p>
-
-  <h2>Percentage Calculation Formulas</h2>
-
-  <h3>1. Find a percentage of a number</h3>
-  <p>
-    Formula: (Percentage ÷ 100) × Number.
-    For example, 20% of 200 is 40.
-  </p>
-
-  <h3>2. Find what percentage one number is of another</h3>
-  <p>
-    Formula: (First Number ÷ Second Number) × 100.
-    For example, 25 is 25% of 100.
-  </p>
-
-  <h3>3. Calculate percentage increase or decrease</h3>
-  <p>
-    Formula: ((New Value − Old Value) ÷ Old Value) × 100.
-    A positive result means an increase, while a negative result means a decrease.
-  </p>
-
-  <h2>Where Can You Use Percentage Calculations?</h2>
-
+  <h2>Percentage Formulas</h2>
   <ul>
-    <li>Calculate discounts during shopping.</li>
-    <li>Work out exam marks and test scores.</li>
-    <li>Calculate business profit and loss percentages.</li>
-    <li>Compare prices and expenses.</li>
-    <li>Measure increases or decreases in values.</li>
+    <li><strong>Percent of a number:</strong> number × percent ÷ 100</li>
+    <li><strong>Percentage increase:</strong> (new − old) ÷ old × 100</li>
+    <li><strong>Percentage decrease:</strong> (old − new) ÷ old × 100</li>
+    <li><strong>What percent is A of B:</strong> A ÷ B × 100</li>
   </ul>
+
+  <h2>Examples</h2>
+  <ul>
+    <li>20% of 500 = 500 × 20 ÷ 100 = <strong>100</strong></li>
+    <li>Price goes from 200 to 250: (250 − 200) ÷ 200 × 100 = <strong>25% increase</strong></li>
+    <li>Price goes from 200 to 150: (200 − 150) ÷ 200 × 100 = <strong>25% decrease</strong></li>
+    <li>30 marks out of 120: 30 ÷ 120 × 100 = <strong>25%</strong></li>
+  </ul>
+
+  <h2>Where You Can Use It</h2>
+  <ul>
+    <li>Discounts and sale prices</li>
+    <li>Exam marks and results</li>
+    <li>Profit, loss and tax</li>
+    <li>Salary raises and price changes</li>
+  </ul>
+
+  <p>For simple adding and multiplying, use our <a href="calculator.html">Online Calculator</a>.</p>
 
   <h2>Frequently Asked Questions</h2>
 
-  <h3>Is this percentage calculator free?</h3>
-  <p>Yes. You can use this calculator for free without creating an account.</p>
+  <details>
+    <summary>How do I calculate a percentage of a number?</summary>
+    <p>Multiply the number by the percentage and divide by 100. For example, 20% of 500 is 100.</p>
+  </details>
 
-  <h3>Can I calculate a discount with this tool?</h3>
-  <p>
-    Yes. Use the first calculator to find the discount amount by entering
-    the discount percentage and the original price.
-  </p>
+  <details>
+    <summary>How do I calculate percentage increase?</summary>
+    <p>Subtract the old value from the new value, divide by the old value, then multiply by 100. Going from 200 to 250 is a 25% increase.</p>
+  </details>
 
-  <h3>Can I calculate percentage increase?</h3>
-  <p>
-    Yes. Enter the old value and new value in the third calculator.
-    It will show the percentage increase or decrease.
-  </p>
+  <details>
+    <summary>How do I calculate percentage decrease?</summary>
+    <p>Subtract the new value from the old value, divide by the old value, then multiply by 100. Going from 200 to 150 is a 25% decrease.</p>
+  </details>
 
-  <h3>Does it work on mobile phones?</h3>
-  <p>
-    Yes. The calculator works in modern mobile and desktop web browsers.
-  </p>
-
-  <h2>Explore More Free Online Tools</h2>
-
-  <ul>
-    <li><a href="index.html">All Free Online Tools</a></li>
-    <li><a href="calculator.html">Online Calculator</a></li>
-    <li><a href="age.html">Age Calculator</a></li>
-    <li><a href="wordcounter.html">Word Counter</a></li>
-    <li><a href="compressor.html">Image Compressor</a></li>
-    <li><a href="pdf.html">JPG to PDF Converter</a></li>
-  </ul>
+  <details>
+    <summary>How do I find what percent one number is of another?</summary>
+    <p>Divide the first number by the second and multiply by 100. For example, 30 out of 120 is 25%.</p>
+  </details>
 
 </section>
 
-<p class="back"><a href="index.html">← All Tools</a></p>
 
-</main>
-
-<footer class="site">
-  <p>
-    <a href="about.html">About</a> ·
-    <a href="privacy.html">Privacy Policy</a> ·
-    <a href="terms.html">Terms</a> ·
-    <a href="contact.html">Contact</a>
-  </p>
-  <p>© 2026 Easy Tools Online. All tools are free.</p>
-</footer>
-
-<script>
-var $ = function(id) {
-  return document.getElementById(id);
-};
-
-function fmt(n) {
-  if (!Number.isFinite(n)) return "";
-  return Number(n.toFixed(4)).toString();
-}
-
-function calc() {
-  var a = parseFloat($("a1").value);
-  var b = parseFloat($("b1").value);
-
-  $("r1").textContent =
-    (isNaN(a) || isNaN(b))
-      ? ""
-      : a + "% of " + b + " = " + fmt(a / 100 * b);
-
-  a = parseFloat($("a2").value);
-  b = parseFloat($("b2").value);
-
-  $("r2").textContent =
-    (isNaN(a) || isNaN(b) || b === 0)
-      ? ""
-      : a + " is " + fmt(a / b * 100) + "% of " + b;
-
-  a = parseFloat($("a3").value);
-  b = parseFloat($("b3").value);
-
-  if (isNaN(a) || isNaN(b) || a === 0) {
-    $("r3").textContent = "";
-  } else {
-    var p = (b - a) / a * 100;
-    $("r3").textContent =
-      (p >= 0 ? "Increase: " : "Decrease: ") +
-      fmt(Math.abs(p)) + "%";
-  }
-}
-
-["a1", "b1", "a2", "b2", "a3", "b3"].forEach(function(id) {
-  $(id).addEventListener("input", calc);
-});
-</script>
-
-</body>
-</html>
+<!-- ============ HISSA 3: sitemap.xml mein is page ki entry ============ -->
+<!--
+<url>
+  <loc>https://easytoolsonline.github.io/percentage.html</loc>
+  <lastmod>2026-12-21</lastmod>
+</url>
+-->
