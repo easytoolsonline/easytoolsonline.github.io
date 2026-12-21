@@ -1,266 +1,142 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Free Image Compressor Online – Reduce Photo Size in KB | Easy Tools Online</title>
-<meta name="description" content="Compress JPG and PNG photos online for free. Reduce image size to 50 KB, 100 KB or 200 KB without signup. Your photo never leaves your device.">
-<link rel="canonical" href="https://easytoolsonline.github.io/compressor.html">
+<!--
+=====================================================================
+ COMPRESS PHOTO TO 100KB PAGE UPDATE  (compress-photo-to-100kb.html)
+ 3 hissay hain. Har hissay ke upar likha hai ke kahan paste karna hai.
+ Purana <title> aur <meta name="description"> pehle hata dein.
+ Yeh matn compressor.html se alag hai, is liye copy mat karna.
+=====================================================================
+-->
+
+
+<!-- ============ HISSA 1: <head> ke ANDAR paste karein ============ -->
+
+<title>Compress Photo to 100KB Online Free – JPG &amp; PNG</title>
+<meta name="description" content="Compress any photo to 100KB or less online for free. Perfect for job forms, exam applications and document uploads. No signup needed.">
+<link rel="canonical" href="https://easytoolsonline.github.io/compress-photo-to-100kb.html">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="Compress Photo to 100KB Online Free – JPG &amp; PNG">
+<meta property="og:description" content="Make your photo 100KB or smaller in a few clicks. Free and no signup.">
+<meta property="og:url" content="https://easytoolsonline.github.io/compress-photo-to-100kb.html">
+
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "FAQPage",
   "mainEntity": [
-    {"@type":"Question","name":"Is my photo uploaded to a server?","acceptedAnswer":{"@type":"Answer","text":"No. The photo is processed inside your browser, on your phone or computer. It is never sent to us or anyone else."}},
-    {"@type":"Question","name":"Which image formats can I use?","acceptedAnswer":{"@type":"Answer","text":"You can select JPG and PNG photos. The compressed result is saved as a JPG."}},
-    {"@type":"Question","name":"Will the quality become bad?","acceptedAnswer":{"@type":"Answer","text":"Lowering quality removes some detail. Small reductions are usually hard to notice. Very low quality or very small width can make a photo blurry, so reduce step by step."}},
-    {"@type":"Question","name":"How do I make a photo 50 KB or 100 KB?","acceptedAnswer":{"@type":"Answer","text":"Enter your target size in KB and press Compress to target size, or lower the quality and maximum width a little at a time until the size is under your limit."}},
-    {"@type":"Question","name":"Is it free? Do I need to sign up?","acceptedAnswer":{"@type":"Answer","text":"It is completely free and there is no signup."}}
+    {
+      "@type": "Question",
+      "name": "How do I compress a photo to 100KB?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Upload your photo, lower the quality until the file size shows 100KB or less, then download it. It is free and needs no signup."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why do forms ask for a photo under 100KB?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Small files upload faster and save storage on the website. Job, exam and government forms often set a limit such as 100KB."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "My photo is still above 100KB. What should I do?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Lower the quality a bit more, or reduce the photo's width and height first, then compress again. Photos with a lot of detail need stronger compression."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Will my photo look blurry at 100KB?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "For a normal passport or ID style photo, 100KB is usually clear enough. Very large or very detailed photos may lose some sharpness."
+      }
+    }
   ]
 }
 </script>
+
+
+<!-- ============ HISSA 2: <body> mein, tool ke NEECHAY paste karein ============ -->
+
 <style>
-  :root { --bg:#f6f7fb; --card:#fff; --text:#1c1f2a; --muted:#5b6275; --accent:#2563eb; --border:#dfe3ee; }
+  .k100-info { max-width: 820px; margin: 32px auto; padding: 0 16px; line-height: 1.7; }
+  .k100-info h2 { margin: 28px 0 12px; }
+  .k100-info details { border: 1px solid #ccc; border-radius: 8px; padding: 10px 14px; margin: 8px 0; }
+  .k100-info summary { cursor: pointer; font-weight: 600; }
   @media (prefers-color-scheme: dark) {
-    :root { --bg:#12141b; --card:#1b1e28; --text:#eef0f6; --muted:#a3aabd; --accent:#5b8cff; --border:#2c3040; }
+    .k100-info details { border-color: #444; }
   }
-  * { box-sizing: border-box; }
-  body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; background:var(--bg); color:var(--text); line-height:1.6; }
-  header { background:var(--card); border-bottom:1px solid var(--border); }
-  .bar { max-width:860px; margin:0 auto; padding:12px 16px; display:flex; flex-wrap:wrap; gap:12px; align-items:center; justify-content:space-between; }
-  .bar a { color:var(--text); text-decoration:none; }
-  .logo { font-weight:700; }
-  nav a { margin-left:14px; color:var(--muted); }
-  main { max-width:860px; margin:0 auto; padding:20px 16px 40px; }
-  h1 { font-size:1.8rem; margin:.4em 0 .3em; }
-  h2 { font-size:1.3rem; margin:1.6em 0 .4em; }
-  h3 { font-size:1.05rem; margin:1.2em 0 .2em; }
-  p, li { color:var(--text); }
-  .lead { color:var(--muted); }
-  .card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:18px; margin:16px 0; }
-  label { display:block; font-weight:600; margin:12px 0 4px; }
-  input[type=range] { width:100%; }
-  input[type=number] { width:140px; padding:8px; border:1px solid var(--border); border-radius:8px; background:var(--bg); color:var(--text); font-size:1rem; }
-  button { background:var(--accent); color:#fff; border:0; border-radius:8px; padding:10px 16px; font-size:1rem; cursor:pointer; margin:8px 8px 0 0; }
-  button.secondary { background:transparent; color:var(--accent); border:1px solid var(--accent); }
-  button:disabled { opacity:.5; cursor:not-allowed; }
-  .row { display:flex; flex-wrap:wrap; gap:16px; }
-  .row > div { flex:1 1 220px; }
-  #info { margin-top:12px; font-weight:600; }
-  #preview { max-width:100%; height:auto; margin-top:12px; border-radius:8px; border:1px solid var(--border); display:none; }
-  #dl { display:none; }
-  footer { max-width:860px; margin:0 auto; padding:20px 16px 40px; color:var(--muted); font-size:.9rem; }
-  footer a { color:var(--muted); }
-  a { color:var(--accent); }
 </style>
-</head>
-<body>
 
-<header>
-  <div class="bar">
-    <a class="logo" href="index.html">🛠️ Easy Tools Online</a>
-    <nav>
-      <a href="index.html">Home</a>
-      <a href="about.html">About</a>
-      <a href="contact.html">Contact</a>
-    </nav>
-  </div>
-</header>
+<section class="k100-info">
 
-<main>
-  <h1>Image Compressor</h1>
-  <p class="lead">Reduce the size of your photo in KB. Your photo stays on your phone or computer and is never uploaded.</p>
-
-  <div class="card">
-    <label for="file">Choose a photo (JPG or PNG)</label>
-    <input type="file" id="file" accept="image/jpeg,image/png">
-
-    <div class="row">
-      <div>
-        <label for="q">Quality: <span id="qv">70</span>%</label>
-        <input type="range" id="q" min="10" max="95" value="70">
-      </div>
-      <div>
-        <label for="w">Maximum width (px): <span id="wv">1600</span></label>
-        <input type="range" id="w" min="200" max="4000" step="50" value="1600">
-      </div>
-    </div>
-
-    <button id="go" disabled>Compress</button>
-
-    <label for="target">Or reach a target size (KB)</label>
-    <input type="number" id="target" min="10" max="5000" value="100">
-    <button id="goTarget" class="secondary" disabled>Compress to target size</button>
-
-    <div id="info" aria-live="polite"></div>
-    <img id="preview" alt="Compressed photo preview">
-    <div><button id="dl">Download compressed photo</button></div>
-  </div>
-
-  <h2>How to compress an image</h2>
-  <p>Choose a photo, then lower the quality or the maximum width until the file size is what you need. The result is saved as a JPG. Many online forms ask for photos under 100 KB or 200 KB, and this tool helps you reach those limits. You can also make a <a href="passport.html">passport size photo</a> or turn images into a <a href="pdf.html">PDF</a>.</p>
-
-  <h2>How to reduce a photo to 100 KB or less</h2>
+  <h2>How to Compress a Photo to 100KB</h2>
   <ol>
-    <li>Tap <strong>Choose a photo</strong> and select your JPG or PNG image.</li>
-    <li>Type your limit (for example 100) in the target size box and press <strong>Compress to target size</strong>.</li>
-    <li>Or use the sliders: lower the <strong>Quality</strong> (try 60, then 50), then lower the <strong>Maximum width</strong> (try 1200, then 800).</li>
-    <li>Check the new file size shown under the buttons.</li>
-    <li>Press <strong>Download compressed photo</strong> and upload it to your form.</li>
+    <li>Upload your JPG or PNG photo.</li>
+    <li>Set the quality so the new size shows 100KB or less.</li>
+    <li>Check that your face and text still look clear.</li>
+    <li>Download the photo and upload it to your form.</li>
   </ol>
 
-  <h2>Which settings should I use?</h2>
-  <p>Every photo is different, so these are only starting points:</p>
+  <h2>When Do You Need a 100KB Photo?</h2>
+  <p>Many websites set a 100KB limit for photos. You may need it for:</p>
   <ul>
-    <li><strong>Under 200 KB:</strong> quality around 70, width 1200 to 1600.</li>
-    <li><strong>Under 100 KB:</strong> quality around 60, width 800 to 1000.</li>
-    <li><strong>Under 50 KB:</strong> quality around 40 to 50, width 600 or less.</li>
+    <li>Job application and exam forms</li>
+    <li>Online admission or registration forms</li>
+    <li>Document or ID upload on government portals</li>
+    <li>Profile pictures on some websites</li>
   </ul>
 
-  <h2>Where is this useful?</h2>
-  <p>Job application forms, university admissions, exam registration, CNIC or ID uploads, visa and passport portals, and email attachments that have a size limit.</p>
-
-  <h2>Frequently asked questions</h2>
-
-  <h3>Is my photo uploaded to a server?</h3>
-  <p>No. The photo is processed inside your browser, on your phone or computer. It is never sent to us or anyone else.</p>
-
-  <h3>Which image formats can I use?</h3>
-  <p>You can select JPG and PNG photos. The compressed result is saved as a JPG.</p>
-
-  <h3>Will the quality become bad?</h3>
-  <p>Lowering quality removes some detail. Small reductions are usually hard to notice. Very low quality or very small width can make a photo blurry, so reduce step by step.</p>
-
-  <h3>How do I make a photo 50 KB or 100 KB?</h3>
-  <p>Enter your target size in KB and press <em>Compress to target size</em>, or lower the quality and maximum width a little at a time until the size is under your limit.</p>
-
-  <h3>Is it free? Do I need to sign up?</h3>
-  <p>It is completely free and there is no signup.</p>
-
-  <h2>Photo ka size kam kaise karein</h2>
-  <p>Agar kisi form mein photo 50 KB, 100 KB ya 200 KB se kam mangi gayi hai, to upar photo choose karein, target size likhein ya quality aur width kam karein, aur compress ki hui photo download kar lein. Yeh kaam mobile aur computer dono par ho jata hai.</p>
-
-  <h2>Related guides and tools</h2>
+  <h2>If the Photo Is Still Too Big</h2>
   <ul>
-    <li><a href="compress-photo-to-100kb.html">Step-by-step guide: how to compress a photo to 100 KB</a></li>
-    <li><a href="passport.html">Passport size photo maker (35x45 mm)</a></li>
-    <li><a href="pdf.html">Image to PDF converter</a></li>
-    <li><a href="bgremover.html">Background remover</a></li>
+    <li>Reduce the quality a little more and compress again.</li>
+    <li>Make the photo's width and height smaller first, then compress.</li>
+    <li>Use the original photo instead of a screenshot or an already compressed copy.</li>
   </ul>
 
-  <p><a href="index.html">← All tools</a></p>
-</main>
+  <p>Need a different size, like 50KB or 200KB? Use our <a href="compressor.html">Image Compressor</a>.
+     Making a passport photo? Try the <a href="passport.html">Passport Photo Maker</a>.</p>
 
-<footer>
-  <a href="about.html">About</a> · <a href="privacy.html">Privacy Policy</a> · <a href="terms.html">Terms</a> · <a href="contact.html">Contact</a>
-  <p>© 2026 Easy Tools Online. All tools are free.</p>
-</footer>
+  <h2>Frequently Asked Questions</h2>
 
-<script>
-(function () {
-  var fileInput = document.getElementById('file');
-  var q = document.getElementById('q'), qv = document.getElementById('qv');
-  var w = document.getElementById('w'), wv = document.getElementById('wv');
-  var go = document.getElementById('go'), goT = document.getElementById('goTarget');
-  var target = document.getElementById('target');
-  var info = document.getElementById('info');
-  var preview = document.getElementById('preview');
-  var dl = document.getElementById('dl');
-  var img = null, origSize = 0, origName = 'photo', resultBlob = null, lastUrl = null;
+  <details>
+    <summary>How do I compress a photo to 100KB?</summary>
+    <p>Upload your photo, lower the quality until the file size shows 100KB or less, then download it. It is free and needs no signup.</p>
+  </details>
 
-  q.addEventListener('input', function () { qv.textContent = q.value; });
-  w.addEventListener('input', function () { wv.textContent = w.value; });
+  <details>
+    <summary>Why do forms ask for a photo under 100KB?</summary>
+    <p>Small files upload faster and save storage on the website. Job, exam and government forms often set a limit such as 100KB.</p>
+  </details>
 
-  function kb(n) { return (n / 1024).toFixed(1) + ' KB'; }
+  <details>
+    <summary>My photo is still above 100KB. What should I do?</summary>
+    <p>Lower the quality a bit more, or reduce the photo's width and height first, then compress again.</p>
+  </details>
 
-  fileInput.addEventListener('change', function () {
-    var f = fileInput.files[0];
-    if (!f) return;
-    origSize = f.size;
-    origName = f.name.replace(/\.[^.]+$/, '');
-    var url = URL.createObjectURL(f);
-    var im = new Image();
-    im.onload = function () {
-      img = im;
-      go.disabled = false; goT.disabled = false;
-      info.textContent = 'Original size: ' + kb(origSize) + ' (' + im.naturalWidth + ' × ' + im.naturalHeight + ' px)';
-      preview.style.display = 'none'; dl.style.display = 'none';
-      URL.revokeObjectURL(url);
-    };
-    im.onerror = function () { info.textContent = 'Could not read this image. Please choose a JPG or PNG.'; };
-    im.src = url;
-  });
+  <details>
+    <summary>Will my photo look blurry at 100KB?</summary>
+    <p>For a normal passport or ID style photo, 100KB is usually clear enough. Very large or very detailed photos may lose some sharpness.</p>
+  </details>
 
-  function draw(maxW) {
-    var scale = Math.min(1, maxW / img.naturalWidth);
-    var cw = Math.max(1, Math.round(img.naturalWidth * scale));
-    var ch = Math.max(1, Math.round(img.naturalHeight * scale));
-    var c = document.createElement('canvas');
-    c.width = cw; c.height = ch;
-    var ctx = c.getContext('2d');
-    ctx.fillStyle = '#fff';
-    ctx.fillRect(0, 0, cw, ch);
-    ctx.drawImage(img, 0, 0, cw, ch);
-    return c;
-  }
+</section>
 
-  function toBlob(canvas, quality) {
-    return new Promise(function (res) { canvas.toBlob(res, 'image/jpeg', quality); });
-  }
 
-  function show(blob, canvas) {
-    resultBlob = blob;
-    if (lastUrl) URL.revokeObjectURL(lastUrl);
-    lastUrl = URL.createObjectURL(blob);
-    preview.src = lastUrl;
-    preview.style.display = 'block';
-    dl.style.display = 'inline-block';
-    info.textContent = 'Original: ' + kb(origSize) + '  →  Compressed: ' + kb(blob.size) + ' (' + canvas.width + ' × ' + canvas.height + ' px)';
-  }
+<!-- ============ HISSA 3: sitemap.xml mein is page ki entry ============ -->
+<!--
+<url>
+  <loc>https://easytoolsonline.github.io/compress-photo-to-100kb.html</loc>
+  <lastmod>2026-12-21</lastmod>
+</url>
+-->
 
-  go.addEventListener('click', async function () {
-    if (!img) return;
-    var canvas = draw(parseInt(w.value, 10));
-    var blob = await toBlob(canvas, parseInt(q.value, 10) / 100);
-    show(blob, canvas);
-  });
 
-  goT.addEventListener('click', async function () {
-    if (!img) return;
-    var limit = parseFloat(target.value) * 1024;
-    if (!limit || limit < 5000) { info.textContent = 'Please enter a target size of at least 10 KB.'; return; }
-    info.textContent = 'Working…';
-    var width = Math.min(parseInt(w.value, 10), img.naturalWidth);
-    var best = null, bestCanvas = null;
-    for (var attempt = 0; attempt < 12; attempt++) {
-      var canvas = draw(width);
-      var lo = 0.1, hi = 0.95, found = null;
-      for (var i = 0; i < 7; i++) {
-        var mid = (lo + hi) / 2;
-        var b = await toBlob(canvas, mid);
-        if (b.size <= limit) { found = b; lo = mid; } else { hi = mid; }
-      }
-      if (found) { best = found; bestCanvas = canvas; break; }
-      width = Math.round(width * 0.85);
-      if (width < 100) break;
-    }
-    if (best) {
-      show(best, bestCanvas);
-    } else {
-      info.textContent = 'Could not reach that size. Try a larger target.';
-    }
-  });
-
-  dl.addEventListener('click', function () {
-    if (!resultBlob) return;
-    var a = document.createElement('a');
-    a.href = URL.createObjectURL(resultBlob);
-    a.download = origName + '-compressed.jpg';
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
-  });
-})();
-</script>
-</body>
-</html>
+<!-- ============ EXTRA: compressor.html par yeh link bhi daal dein ============ -->
+<!--
+<p>Only need 100KB? Try <a href="compress-photo-to-100kb.html">Compress Photo to 100KB</a>.</p>
+-->
